@@ -96,7 +96,7 @@ soulpass init          # on a device that has a wallet: reports its addresses
 
 | You want to… | Command (details: `soulpass schema --command "<path>"`) |
 |---|---|
-| See holdings | `balance` (Solana) · `balance --chain BASE` · `balance --all` · `balance --venue hyperliquid` · `balance --unified` (one USD number) |
+| See holdings | `balance` (Solana) · `balance --chain BASE` · `balance --all` · `balance --unified` (one USD number) · `account show 0` (the Hyperliquid exchange account, every dex + spot + open positions) |
 | Send tokens | `pay --to <addr> --amount 10 --token USDC --idempotency-key <uuid>` (add `--chain BASE` for an EVM address) |
 | Check a transaction / activity | `tx --hash <sig>` · `history` |
 | Price or vet a token | `price <MINT>` · `token-info --token <MINT>` · `market launch --key sol:<MINT>` · `market search --query <name>` |
