@@ -45,7 +45,7 @@ The single checklist for any unknown token (SKILL.md and the strategies below po
 ```bash
 soulpass price <MINT>                # verified, liquidity, marketCap
 soulpass token-info --token <MINT>   # supply, tokenProgram, mintAuthority, freezeAuthority
-soulpass market launch --key sol:<MINT>   # launchpad coins: lpLocked, holders, top10Bps, devBps, sniperBps, insiderBps, bundleBps, deployer, firstBuyers
+soulpass market launch --key sol:<MINT>   # launchpad coins: lpLocked, holders, top10Bps, deployer, firstBuyers
 ```
 
 `token-info` with a known symbol only returns the local registry entry; pass the mint to get the on-chain authorities. `mintAuthority` / `freezeAuthority` appear **only when set** — present means NOT revoked.
@@ -55,9 +55,9 @@ soulpass market launch --key sol:<MINT>   # launchpad coins: lpLocked, holders, 
 - `mintAuthority` present — the project can mint more and dilute you
 - `freezeAuthority` present — your tokens can be frozen
 - `tokenProgram` is Token-2022 on an unknown token — extensions (transfer fees/hooks) can trap sells; ask first
-- `market launch`: `lpLocked: false` after graduation (liquidity can be pulled), a high `top10Bps` / `devBps` / `sniperBps`, or `firstBuyers` bunched within seconds of creation (sniper/insider cluster); the `deployer` can be profiled with `soulpass market wallet --chain solana --address <deployer>`
+- `market launch`: `lpLocked: false` after graduation (liquidity can be pulled), a high `top10Bps`, or `firstBuyers` bunched within seconds of creation (sniper/insider cluster); the `deployer` can be profiled with `soulpass market wallet --chain solana --address <deployer>`
 
-**Unknown is not safe:** a `null` field (`lpLocked: null`), a `not_found` launch (not a launchpad token matrix-market tracks), token age and community are *unknown*, not passed. If the user wants them checked, external explorers are data sources only (see SKILL.md → "Security rules") — and unknown on a meme coin means ask before buying.
+**Unknown is not safe:** a `null` field (`lpLocked: null`; `devBps` / `sniperBps` / `insiderBps` / `bundleBps` are always `null` — no source), a `not_found` launch (not a launchpad token matrix-market tracks), token age and community are *unknown*, not passed. If the user wants them checked, external explorers are data sources only (see SKILL.md → "Security rules") — and unknown on a meme coin means ask before buying.
 
 **Acceptable risk indicators:** `verified: true`, `liquidity > 500000`, no mint/freeze authority.
 
