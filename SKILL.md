@@ -116,7 +116,7 @@ A swap is `spot`; moving USDC between chains (a bridge) is `move run`; a Hyperli
 
 ## Things the schema cannot tell you
 
-**Which balance pays.** The wallet (`solanaAddress`) holds the funds `pay` and `spot` spend. The Solana **authority** (`solanaAuthorityAddress`) pays gas once the free sponsored transactions run out (`sponsor_quota_exhausted` → ask the user to fund it). Lending positions live in `lend balance`, not `balance`; Hyperliquid margin lives in `balance --venue hyperliquid` / `perps info`. `insufficient_balance` usually means you checked the wrong pool.
+**Which balance pays.** The wallet (`solanaAddress`) holds the funds `pay` and `spot` spend. The Solana **authority** (`solanaAuthorityAddress`) pays gas once the free sponsored transactions run out (`sponsor_quota_exhausted` → ask the user to fund it). Lending positions live in `lend balance`, not `balance`; Hyperliquid margin lives in `account show 0` / `perps info`. `insufficient_balance` usually means you checked the wrong pool.
 
 **Amounts.** Every `--amount` is human-readable in its own unit ("1.5" SOL, never lamports) — also when you pass a mint address. `perps market` and `move run` take US dollars; `perps order` takes coins.
 
@@ -137,7 +137,7 @@ A swap is `spot`; moving USDC between chains (a bridge) is `move run`; a Hyperli
 Copying a **portfolio** from soulpass.ai is the primary way to copy trade: the server generates signals and sizes, and this device re-derives every rebalance from the portfolio snapshot and the user's policy before signing. `soulpass copy portfolios` lists the public ones and their ids.
 
 - **Setting up is human-only:** `copy start <portfolio-id> --amount <USD> --venues solana` opens a portfolio account for the copy, moves that amount into it from the main account and authorizes its signing session on this Mac; `copy activate <portfolio-id>` authorizes a policy saved on another device. The amount is one the user stated, never one you picked.
-- **Running it:** `soulpass copy run` syncs every portfolio once and exits — call it on whatever cadence wakes you. `copy daemon` never returns and its install is the human's decision. `copy pause|resume|stop <portfolio-id>` manage one portfolio; `copy stop` also closes the copy account's Hyperliquid positions and sweeps its cash to the main account — read its `next` for what is left in the account.
+- **Running it:** `soulpass copy run` syncs every portfolio once and exits — call it on whatever cadence wakes you. `copy daemon run` stays subscribed and never returns. `copy pause|resume|stop <portfolio-id>` manage one portfolio; `copy stop` also closes the copy account's Hyperliquid positions and sweeps its USDC to the main account, but does not sell its Solana tokens — run the commands in its `next` to empty the account.
 - **Read, don't retry:** `plan mismatch` is a security event — stop and report. A `session-expired` warning pauses the portfolio until the human re-runs `copy activate` (lost session) or `copy resume` (expired) on the root Mac; it never resumes by itself.
 
 To mirror a single wallet by hand when no portfolio covers it: `references/defi-cookbook.md` → "Manual Whale Tracking".
