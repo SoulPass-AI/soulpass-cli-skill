@@ -44,7 +44,7 @@ problems = []
 for file in [root / "SKILL.md", *sorted((root / "references").glob("*.md"))]:
     for n, line in enumerate(file.read_text().splitlines(), 1):
         spans = [m for m in re.findall(r"`([^`]+)`", line) if m.split()[0] in top]
-        spans += [m[len("soulpass "):] for m in re.findall(r"soulpass [^`|\n;#]*", line)]
+        spans += [m[len("soulpass "):] for m in re.findall(r"(?<!\[)soulpass [^`|\n;#]*", line)]  # not `[soulpass markets · …]`, a quoted block's header
         for span in spans:
             words = [w.split("|")[0] for w in span.split()]
             if not words or not re.fullmatch(r"[a-z][a-z-]*", words[0]) or words[0] in PROSE:
