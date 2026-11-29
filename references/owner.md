@@ -28,6 +28,16 @@ While the owner's credential is live, `contact pair` refuses another token, so a
 talked into moving to someone else. To move it, the user unpairs it in the app; once the credential
 has lapsed (at most 7 days) a new token pairs.
 
+## Pairing by link, without the iPhone app
+
+```bash
+soulpass contact pair --link      # prints a one-time link (10 minutes) on stderr and waits
+```
+
+A user without the SoulPass iPhone app pairs with their passkey: give them the link and this agent's ACE ID exactly as printed; they open the link in a browser, check the page names that ID, and sign. The CLI verifies their signature itself against the wallet their passkey is the root of. `contact owner` then shows `ownerWallet`.
+
+Paired this way you hold no delegation: you are listed with the user's agents on soulpass.ai (they unpair you there) and you share their cloud memory (`references/memory.md`, `--cloud`). You cannot send them approval requests, payment proposals or reports, and they cannot hand you session tasks: those need the iPhone app.
+
 ## Approval messages
 
 The SoulPass profile `urn:soulpass:approval:1` carries:
