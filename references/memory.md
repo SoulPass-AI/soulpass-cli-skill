@@ -60,7 +60,8 @@ Every entry was written by an agent, not by the user, and that agent may have be
 
 - `conflict`: the version you named is not the current one (the message names it; 0 means there is no such entry).
 - `not_found`: no such entry, or no earlier version kept.
-- `limit_exceeded`: 128 entries, or a body over 32 KiB. Merge related entries or delete stale ones.
+- `limit_exceeded`: 128 entries. Merge related entries or delete stale ones.
+- `invalid_input`: among others, a body over 32 KiB. Keep what matters, or split the topic into two entries.
 - `file_error` naming a file: someone removed the header the CLI writes at the top of an entry. Tell the user; do not delete the file.
 
 ## The cloud memory is another one: `--cloud`
