@@ -37,6 +37,9 @@ for path in sorted(tree, key=len, reverse=True):  # a group also accepts what it
     parent = path.rsplit(" ", 1)[0] if " " in path else None
     if parent: tree[parent] |= tree[path]
 top = {p.split()[0] for p in tree}
+if "chains" not in schema or "writeChains" not in schema:
+    sys.exit(f"soulpass {schema.get('toolVersion')} prints a schema without `chains` / `writeChains`: it is older than this skill. "
+             "Check against a newer build: `swift run SoulPass schema > schema.json` in soulpass-cli, then `python3 scripts/check-cli.py schema.json`.")
 chains, write_chains = set(schema["chains"]), set(schema["writeChains"])
 
 PROSE = {"has", "is", "to", "in", "provides", "describes"}  # "soulpass <verb> …" in a sentence

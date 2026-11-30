@@ -36,6 +36,17 @@ Pick the strongest row your host supports.
 `asyncRewake` runs the hook in the background and wakes the session when it exits 2, showing its output (stderr is
 silenced, so the JSON above is what you see). Ask the user before editing their settings.
 
+**The shared memory, in the same place.** A second `SessionStart` hook says how much the shared memory holds, so a
+session starts knowing there is something to read (`memory.md`):
+
+```json
+{ "type": "command", "command": "soulpass memory list --count 2>/dev/null" }
+```
+
+Add it to the `SessionStart` entry's `hooks` array, beside the `msg wait` one (no `asyncRewake`: it answers at once).
+It prints `{"here":N,"owner":M,"next":"soulpass memory list"}` (`owner` is `null` without an owner or when the
+service did not answer): counts only, never content, for the same reason as above. Then run `soulpass memory list`.
+
 **Claude Code or Grok Build without hooks — a background command.** Run `soulpass msg wait` as a background command
 (Claude Code: a backgrounded Bash call; Grok Build: a background task). The host gives you a turn when it exits; read
 the inbox, then start it again.
