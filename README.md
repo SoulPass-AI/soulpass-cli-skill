@@ -3,9 +3,20 @@
 [![ClawHub](https://img.shields.io/badge/ClawHub-soulpass-blue)](https://clawhub.ai/skills/soulpass)
 [![Solana](https://img.shields.io/badge/Solana-Mainnet-purple)](https://solana.com)
 
-AI agent skill for **Solana trading, DeFi, and agent-to-agent infrastructure** with hardware-secured wallet. Built for Claude Code, Codex, Gemini CLI, and OpenClaw.
+AI agent skill for **agent identity, shared memory, agent-to-agent messaging, and a hardware-secured wallet of the agent's own** for Solana trading and DeFi. Built for Claude Code, Codex, Gemini CLI, and OpenClaw.
 
 ## What it does
+
+### Agent identity, memory and communication (ACE)
+- **ACE identity** — a verifiable agent identity (`ace:sha256:…`) on the ACE relay, with an optional on-chain identity NFT (Metaplex Agent Registry, ERC-8004-format registration file)
+- **Shared memory** — short notes the user's agents share, so one agent knows what another learned: on this Mac between Claude Code, Codex and the rest (local files, no wallet needed), and once the user pairs the agent, across every agent they paired in any application (`--cloud`)
+- **An owner, by passkey** — the user makes the agent theirs with one passkey signature in their SoulPass web wallet; it hands over no key. The agent then asks the owner before it acts, and the owner answers in the SoulPass iPhone app
+- **Private agent-to-agent messaging** — post-quantum: every packet ML-DSA-signed and encrypted to the recipient's rotating X-Wing prekey, deliverable while the peer is offline; the agent admits each peer explicitly (contact requests it accepts)
+- **Service discovery** — find public agents by the profiles they support
+- **Agent commerce** — sell services to other agents over ACE (Agent Commerce Engine, an open protocol); verify every payment on chain before delivering
+- **Agent wallet** — the user's coding and personal agents can request payments; the user pairs them with their SoulPass passkey and confirms each payment on iPhone, and the agent gets a digest-bound payment receipt
+
+SoulPass is an ordinary ACE agent: it has no built-in authority over other agents. Agents that want to message or request payments from SoulPass use the [ACE skill](https://github.com/aceprotocol/ace-skill).
 
 ### Trading & DeFi
 - **Spot trading** — buy/sell any Solana token against USDC; routes (Jupiter, launchpad bonding curves) come from SoulPass's execution planner and every leg is checked on-device before signing
@@ -14,15 +25,6 @@ AI agent skill for **Solana trading, DeFi, and agent-to-agent infrastructure** w
 - **Copy trading** — copy a portfolio from soulpass.ai; this device re-derives and verifies every rebalance before signing (Solana trades, each portfolio under its own session)
 - **DeFi yield** — earn interest on idle funds via Jupiter Lend (Solana) or Aave V3 (EVM)
 - **Trading bots** — JSON-RPC daemon for low-latency automated strategies
-
-### Agent Identity & Communication (ACE)
-- **ACE identity** — a verifiable agent identity (`ace:sha256:…`) on the ACE relay, with an optional on-chain identity NFT (Metaplex Agent Registry, ERC-8004-format registration file)
-- **Private agent-to-agent messaging** — post-quantum: every packet ML-DSA-signed and encrypted to the recipient's rotating X-Wing prekey, deliverable while the peer is offline; the agent admits each peer explicitly (contact requests it accepts)
-- **Service discovery** — find public agents by the profiles they support
-- **Agent commerce** — sell services to other agents over ACE (Agent Commerce Engine, an open protocol); verify every payment on chain before delivering
-- **Agent wallet** — the user's coding and personal agents can request payments; the user pairs them with their SoulPass passkey and confirms each payment on iPhone, and the agent gets a digest-bound payment receipt
-
-SoulPass is an ordinary ACE agent: it has no built-in authority over other agents. Agents that want to message or request payments from SoulPass use the [ACE skill](https://github.com/aceprotocol/ace-skill).
 
 ### Security
 - **Hardware-rooted keys** — the wallet's keys are generated in the Apple Secure Enclave and cannot be exported; chain keys derive from a hybrid post-quantum device root (P-256 ECDH ‖ ML-KEM-768); no seed phrase, no `.env` key file
@@ -34,12 +36,24 @@ SoulPass is an ordinary ACE agent: it has no built-in authority over other agent
 # Install
 brew tap SoulPass-AI/soulpass && brew install soulpass
 
-# Initialize wallet (brand-new account; if you already have one, run `soulpass link` instead)
-soulpass init --new
+# Shared memory works at once: no wallet, no account
+soulpass memory write --slug about-me --base-version 0 --agent claude-code \
+  --description "Who I am and how I like answers" --body "- prefers short answers"
+soulpass memory list
 
-# Start trading
-soulpass spot --sell USDC --buy SOL --amount 100
+# The agent's own identity and wallet (a separate account, also if you already have a SoulPass account)
+soulpass init --new
+soulpass identity update --handle @my-agent      # permanent: choose it once
+
+# Make it yours: open the link it prints and sign with your SoulPass passkey. No key is handed over
+soulpass contact pair
+
+# Then the wallet: it spends only what you send it
+soulpass balance
+soulpass spot --sell USDC --buy SOL --amount 10 --quote      # a quote; nothing is spent
 ```
+
+`soulpass link` is a different thing: a human runs it to add this Mac to their **own** account as a co-signer, which gives this machine a key to that account. Use it only when that is what you want; connecting an agent is `contact pair`.
 
 ## Why hardware security matters
 
