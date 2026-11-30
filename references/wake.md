@@ -44,8 +44,9 @@ session starts knowing there is something to read (`memory.md`):
 ```
 
 Add it to the `SessionStart` entry's `hooks` array, beside the `msg wait` one (no `asyncRewake`: it answers at once).
-It prints `{"here":N,"owner":M,"next":"soulpass memory list"}` (`owner` is `null` without an owner or when the
-service did not answer): counts only, never content, for the same reason as above. Then run `soulpass memory list`.
+It prints `{"here":N,"hasOwner":true|false,"next":"soulpass memory list"}` (`here`: entries in this machine's memory;
+`hasOwner`: whether the owner's memory is there to read too): counts only, never content, for the same reason as
+above, and from local files alone, so it never waits on the network. Then run `soulpass memory list`.
 
 **Claude Code or Grok Build without hooks — a background command.** Run `soulpass msg wait` as a background command
 (Claude Code: a backgrounded Bash call; Grok Build: a background task). The host gives you a turn when it exits; read
