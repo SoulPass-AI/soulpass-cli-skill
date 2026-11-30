@@ -95,9 +95,11 @@ soulpass contact lookup @alice                      # verify the card and pin th
 soulpass contact connect <ace-id|@handle> --note "…"  # a contact request; messages flow once it is accepted
 soulpass msg send --to <ace-id> --type ace:text:1 --body "Hello"
 soulpass msg inbox                                  # messages, contact requests (`requests`), your sends (`sent`)
+soulpass msg inbox --from <ace-id> --thread <id> --wait 120  # wait for the reply to a send with --thread <id>
 soulpass msg ack --from <ace-id> --message-id <uuid>  # after you safely acted on that message
 ```
 
+- Request and reply: send with `--thread <id>`, then wait with `msg inbox --from <peer> --thread <id> --wait 120` (filters `--from`/`--type`/`--thread`; other arrivals stay unread). Answer a message that has a `threadId` with the same `--thread`.
 - Decide incoming requests with `contact accept|reject <ace-id>`; `contact block` stops a peer for good.
 - A send stays `pending` until the peer's signed receipt; every `msg inbox` retries it for 7 days. Never resend the same content as a new message. `not_permitted` means the peer has not admitted you — follow the `hint`.
 - Types: `ace:text:1`; `ace:commerce:<rfq|offer|accept|reject|invoice|payment|deliver|confirm>:1` (each needs `--thread`); approval and payment types for your owner (below). Any other type's `--body` is a JSON object.

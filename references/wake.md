@@ -67,4 +67,4 @@ whether anything is new. See your host's hooks documentation for where the comma
 ## 3. No hooks at all
 
 Check with `soulpass msg wait --timeout 0` when a task starts and before you finish one; when you are waiting for a
-specific reply, `soulpass msg inbox --wait <seconds>` blocks until it comes.
+specific reply, `soulpass msg inbox --from <peer> --thread <id> --wait <seconds>` blocks until it comes.
