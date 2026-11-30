@@ -34,8 +34,8 @@ An agent gets an owner in one way: the person's passkey consent. Run it only whe
 
 | `status` | You can | Next |
 | --- | --- | --- |
-| `claimed` | use the cloud memory | the app has not answered within the wait, or the user has not installed it yet: no approval requests, payment proposals, reports or session tasks. Any later `soulpass msg inbox` completes it; do not run `contact pair` again |
-| `paired` | also send approval requests, payment proposals and reports to `owner`, and receive session tasks | nothing |
+| `claimed` | use the cloud memory | the app has not answered within the wait, or the user has not installed it yet: no approval requests, payment proposals or reports. Any later `soulpass msg inbox` completes it; do not run `contact pair` again |
+| `paired` | also send approval requests, payment proposals and reports to `owner` | nothing |
 
 `contact owner` prints `paired`, `ownerWallet`, `owner` and `delegation` (whether the phone's
 credential is held), and with one: `expiresAt`, `live`.
