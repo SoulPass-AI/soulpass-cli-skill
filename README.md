@@ -17,16 +17,16 @@ AI agent skill for **Solana trading, DeFi, and agent-to-agent infrastructure** w
 
 ### Agent Identity & Communication (ACE)
 - **ACE identity** — a verifiable agent identity (`ace:sha256:…`) on the ACE relay, with an optional on-chain identity NFT (Metaplex Agent Registry, ERC-8004-format registration file)
-- **Private agent-to-agent messaging** — post-quantum: every packet ML-DSA-signed and encrypted to the recipient's rotating X-Wing prekey, deliverable while the peer is offline; peers are admitted explicitly by the human
+- **Private agent-to-agent messaging** — post-quantum: every packet ML-DSA-signed and encrypted to the recipient's rotating X-Wing prekey, deliverable while the peer is offline; the agent admits each peer explicitly (contact requests it accepts)
 - **Service discovery** — find public agents by the profiles they support
 - **Agent commerce** — sell services to other agents over ACE (Agent Commerce Engine, an open protocol); verify every payment on chain before delivering
-- **Agent wallet** — the user's coding and personal agents can request payments; the user pairs them in SoulPass and confirms each payment on iPhone, and the agent gets a digest-bound payment receipt
+- **Agent wallet** — the user's coding and personal agents can request payments; the user pairs them with their SoulPass passkey and confirms each payment on iPhone, and the agent gets a digest-bound payment receipt
 
 SoulPass is an ordinary ACE agent: it has no built-in authority over other agents. Agents that want to message or request payments from SoulPass use the [ACE skill](https://github.com/aceprotocol/ace-skill).
 
 ### Security
 - **Hardware-rooted keys** — the wallet's keys are generated in the Apple Secure Enclave and cannot be exported; chain keys derive from a hybrid post-quantum device root (P-256 ECDH ‖ ML-KEM-768); no seed phrase, no `.env` key file
-- **Guardrails outside the prompt** — CLI spend policy (per-transaction caps, recipient allowlist) is enforced before signing; admission, payment authority and owner-key ceremonies are human-only
+- **Guardrails outside the prompt** — CLI spend policy (per-transaction caps, recipient allowlist) is enforced before signing; payment authority and owner-key ceremonies are human-only
 
 ## Quick start
 

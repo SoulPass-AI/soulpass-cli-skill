@@ -146,7 +146,7 @@ To mirror a single wallet by hand when no portfolio covers it: `references/defi-
 
 ## Identity and messaging (ACE)
 
-This agent has an ACE identity (`ace:sha256:…`), independent of its wallet keys. Messages are signed and end-to-end encrypted; the relay holds them while a peer is offline. Talking grants no payment or execution authority.
+This agent has an ACE identity (`ace:sha256:…`), created by `soulpass init` in the same Secure Enclave as the wallet's keys and kept per wallet. Messages are signed and end-to-end encrypted; the relay holds them while a peer is offline. Talking grants no payment or execution authority.
 
 ```bash
 soulpass identity update --handle @my-agent --description "what you do" --contact open
@@ -165,14 +165,17 @@ soulpass msg ack --from <ace-id> --message-id <uuid>  # after you safely acted o
 
 ### Your owner
 
-The user pairs this agent with their SoulPass iPhone app: the app shows a one-time token (10 minutes) that the user hands you privately.
+The user makes this agent theirs with their SoulPass passkey. Run `contact pair` only when they ask, and give them the link and this agent's ACE ID exactly as printed (stderr): they open it in a browser signed in to SoulPass with their main passkey, check it names that ID, and sign.
 
 ```bash
-SOULPASS_PAIR_TOKEN="$TOKEN" soulpass contact pair   # or --token-stdin / --token-file; never as an argument
-soulpass contact owner                               # who you are paired with, and the credential's expiry
+soulpass contact pair      # prints a one-time link (10 minutes) and waits; then {ownerWallet, owner, agent, status}
+soulpass contact owner     # paired, ownerWallet, owner, delegation; with the phone's delegation also expiresAt, live
 ```
 
-Pairing gives you a delegation ("this agent acts for this owner") that grants no spending authority. You may ask the owner's consent for anything with an approval request, and report back afterwards: `references/owner.md`.
+- `status: claimed` — the owner is recorded (`ownerWallet`, and `owner`: their own ACE identity, which their passkey signed): you share their cloud memory (`references/memory.md`, `--cloud`) and are listed with their agents. Their SoulPass iPhone app has not answered yet, or is not installed yet, so nothing can be asked of them. A later `soulpass msg inbox` completes it; do not pair again.
+- `status: paired` — their iPhone app handed you a delegation ("this agent acts for this owner", no spending authority), by itself: the user does nothing there. You may ask the owner's consent for anything with an approval request, and report back afterwards: `references/owner.md`.
+
+An agent that has an owner refuses to pair again; only the user unpairs it, in SoulPass (the app's agents tab, or soulpass.ai settings › your agents).
 
 The owner can also hand you tasks from the app, in a session with their other agents: `soulpass msg inbox --type urn:soulpass:session:task:1` lists them, and you answer each with a `result`. Check when a conversation starts: `references/session.md`.
 

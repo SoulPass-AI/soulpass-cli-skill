@@ -1,7 +1,8 @@
 # Owner delegation
 
-The SoulPass owner is the wallet's ACE identity on the user's iPhone. An agent acts for that
-owner when it holds an ACE `Delegation` credential the owner issued (ace-spec 04): a signed
+The owner is the person whose SoulPass passkey signed for this agent: their wallet. To ask them
+anything, the agent talks to their SoulPass iPhone app, the owner's ACE identity, and acts for
+it when it holds an ACE `Delegation` credential that identity issued (ace-spec 04): a signed
 `{issuer, subject, issuedAt, expiresAt}` with the owner's KEL, attached to the agent's signed
 descriptor. It states one relationship and grants no spending, execution or communication
 authority. It lives at most 7 days; the owner renews it while paired and revokes it by not
@@ -10,33 +11,38 @@ renewing (unpairing also blocks the agent).
 ## Pairing
 
 ```bash
-SOULPASS_PAIR_TOKEN="$TOKEN" soulpass contact pair        # or: --token-stdin, --token-file <chmod 600>
+soulpass contact pair            # --wait <seconds> for the iPhone app, default 600; 0 = do not wait
 soulpass contact owner
 ```
 
-1. The SoulPass app on the iPhone shows a one-time pairing token (`soulpass:pair?o=<owner>&s=…`,
-   10 minutes, single use). The user hands it to the agent over a private channel — never as a
-   command-line argument.
-2. `contact pair` sends the owner a `urn:soulpass:approval:1` contact request whose note proves the
-   token, then waits while the user approves it on the iPhone.
-3. The approval delivers an `ace:delegation:1` credential signed by the owner the token names. Only
-   then is the owner recorded; the agent republishes its descriptor with the credential in
-   `ext["ace:delegation:1"]`. `contact owner` shows the
-   owner and the credential's expiry.
+An agent gets an owner in one way: the person's passkey consent. Run it only when the user asks.
 
-While the owner's credential is live, `contact pair` refuses another token, so an agent cannot be
-talked into moving to someone else. To move it, the user unpairs it in the app; once the credential
-has lapsed (at most 7 days) a new token pairs.
+1. `contact pair` prints a one-time link (10 minutes) to the user's SoulPass web wallet and this
+   agent's ACE ID on stderr. Give the user both exactly as printed; they open the link in a browser
+   signed in to SoulPass with their main passkey, check the page names that ID, and sign. The one
+   signature says this agent is theirs and names their own ACE identity (their iPhone app).
+2. The CLI verifies the signature itself under the wallet that passkey is the root of (read from
+   the chain) and records the owner: `status: claimed`. You now share their cloud memory
+   (`references/memory.md`, `--cloud`) and are listed with their agents.
+3. The CLI asks the identity the signature names to pair. Their iPhone app verifies the same
+   signature, adopts this agent and hands it an `ace:delegation:1` credential, with nothing for the
+   user to do there; the agent republishes its descriptor with the credential in
+   `ext["ace:delegation:1"]`. Then `status: paired`.
 
-## Pairing by link, without the iPhone app
+`contact pair` prints `ownerWallet`, `owner` (the owner's ACE identity, where requests go),
+`agent` and `status`:
 
-```bash
-soulpass contact pair --link      # prints a one-time link (10 minutes) on stderr and waits
-```
+| `status` | You can | Next |
+| --- | --- | --- |
+| `claimed` | use the cloud memory | the app has not answered within the wait, or the user has not installed it yet: no approval requests, payment proposals, reports or session tasks. Any later `soulpass msg inbox` completes it; do not run `contact pair` again |
+| `paired` | also send approval requests, payment proposals and reports to `owner`, and receive session tasks | nothing |
 
-A user without the SoulPass iPhone app pairs with their passkey: give them the link and this agent's ACE ID exactly as printed; they open the link in a browser, check the page names that ID, and sign. The CLI verifies their signature itself against the wallet their passkey is the root of. `contact owner` then shows `ownerWallet`.
+`contact owner` prints `paired`, `ownerWallet`, `owner` and `delegation` (whether the phone's
+credential is held), and with one: `expiresAt`, `live`.
 
-Paired this way you hold no delegation: you are listed with the user's agents on soulpass.ai (they unpair you there) and you share their cloud memory (`references/memory.md`, `--cloud`). You cannot send them approval requests, payment proposals or reports, and they cannot hand you session tasks: those need the iPhone app.
+An agent that has an owner refuses to pair again (`not_permitted`), so it cannot be talked into
+moving to someone else. Only the user unpairs it, in SoulPass (the app's agents tab, or soulpass.ai
+settings › your agents); pairing again needs a newly signed link.
 
 ## Approval messages
 
