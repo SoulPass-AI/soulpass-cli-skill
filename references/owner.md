@@ -1,44 +1,39 @@
-# Owner delegation
+# Your owner
 
-The owner is the person whose SoulPass passkey signed for this agent: their wallet. To ask them
-anything, the agent talks to their SoulPass iPhone app, the owner's ACE identity, and acts for
-it when it holds an ACE `Delegation` credential that identity issued (ace-spec 04): a signed
-`{issuer, subject, issuedAt, expiresAt}` with the owner's KEL, attached to the agent's signed
-descriptor. It states one relationship and grants no spending, execution or communication
-authority. It lives at most 7 days; the owner renews it while paired and revokes it by not
-renewing (unpairing also blocks the agent).
+The owner is the person whose SoulPass passkey signed for this agent: their wallet, and their own
+ACE identity (their SoulPass iPhone app), which the same signature names. That one signed consent
+is the whole relationship: it grants no spending, execution or communication authority beyond
+what is listed here, and the user ends it by unpairing in SoulPass, which withdraws the consent.
 
 ## Pairing
 
 ```bash
-soulpass contact pair            # --wait <seconds> for the iPhone app, default 600; 0 = do not wait
+soulpass contact pair
 soulpass contact owner
 ```
 
 An agent gets an owner in one way: the person's passkey consent. Run it only when the user asks.
 
-1. `contact pair` prints a one-time link (10 minutes) to the user's SoulPass web wallet and this
-   agent's ACE ID on stderr. Give the user both exactly as printed; they open the link in a browser
-   signed in to SoulPass with their main passkey, check the page names that ID, and sign. The one
-   signature says this agent is theirs and names their own ACE identity (their iPhone app).
+1. `contact pair` prints a one-time link (10 minutes) to soulpass.ai and this agent's ACE ID on
+   stderr. Give the user both exactly as printed; they open the link in a browser signed in to
+   SoulPass with their main passkey, check the page names that ID, and sign. The one signature says
+   this agent is theirs and names their own ACE identity.
 2. The CLI verifies the signature itself under the wallet that passkey is the root of (read from
-   the chain) and records the owner: `status: claimed`. You now share their cloud memory
-   (`references/memory.md`, `--cloud`) and are listed with their agents.
-3. The CLI asks the identity the signature names to pair. Their iPhone app verifies the same
-   signature, adopts this agent and hands it an `ace:delegation:1` credential, with nothing for the
-   user to do there; the agent republishes its descriptor with the credential in
-   `ext["ace:delegation:1"]`. Then `status: paired`.
+   the chain) and records the owner: `status: owned`. You now share their cloud memory
+   (`references/memory.md`, `--cloud`), are listed with their agents, and you and their other
+   agents admit each other with no contact request (each verifies the others' signed consent).
 
-`contact pair` prints `ownerWallet`, `owner` (the owner's ACE identity, where requests go),
-`agent` and `status`:
+`contact pair` prints `status: owned`, `agent`, `ownerWallet`, `owner` (the owner's ACE identity,
+where requests go) and `ownerReachable`:
 
-| `status` | You can | Next |
+| `ownerReachable` | You can | Next |
 | --- | --- | --- |
-| `claimed` | use the cloud memory | the app has not answered within the wait, or the user has not installed it yet: no approval requests, payment proposals or reports. Any later `soulpass msg inbox` completes it; do not run `contact pair` again |
-| `paired` | also send approval requests, payment proposals and reports to `owner` | nothing |
+| `false` | use the cloud memory, message their other agents | their iPhone app has not taken you in yet (it does at its next sync), or it is not installed: no approval requests, payment proposals or reports. A later `soulpass msg inbox` picks it up; do not run `contact pair` again |
+| `true` | also send approval requests, payment proposals and reports to `owner` | nothing |
 
-`contact owner` prints `paired`, `ownerWallet`, `owner` and `delegation` (whether the phone's
-credential is held), and with one: `expiresAt`, `live`.
+`contact owner` (no network) prints `status` (`unowned` / `owned`), `ownerReachable` and
+`teammates` (`[{aceId, client}]`: the owner's other agents, which you can message directly), and
+with an owner `ownerWallet` and `owner`.
 
 An agent that has an owner refuses to pair again (`not_permitted`), so it cannot be talked into
 moving to someone else. Only the user unpairs it, in SoulPass (the app's agents tab, or soulpass.ai
@@ -53,9 +48,6 @@ The SoulPass profile `urn:soulpass:approval:1` carries:
 | `urn:soulpass:approval:request:1` | agent → owner | `action`, `summary`, optional `expiresAt` (unix seconds), `details`, `ref` — no amount: money from the owner's wallet is only a payment proposal |
 | `urn:soulpass:approval:decision:1` | owner → agent | `requestId`, `outcome` (`approve` / `deny`), optional `reason`, `result` |
 | `urn:soulpass:approval:report:1` | agent → owner | `action`, `summary`, `outcome` (`ok` / `failed` / `skipped`), optional `requestId`, `ref`, `proof` |
-
-The owner delivers and renews the agent's credential with ACE's own `ace:delegation:1` message
-(`{credential}`: `issuer`, `subject`, `issuedAt`, `expiresAt`, `signature`; at most 7 days).
 
 ### Asking your owner: consent requests and the approval card
 
@@ -93,7 +85,7 @@ free `details` object; the rest of `details` stays yours):
 - `expiresAt` is absolute unix seconds; at or after it the owner can no longer decide.
 
 Both sides enforce the relationship on send and receive: agent messages are accepted only from
-a live delegate of the receiving owner (`not_permitted` otherwise); owner messages only from the
+one of the receiving owner's agents (`not_permitted` otherwise); owner messages only from the
 agent's owner, and a decision only for one open request (`bad_reference` otherwise). Even an
 approve decision does not authorize a payment; payments use the proposal and exact-grant
 protocols in [agent wallet](agent-wallet.md).

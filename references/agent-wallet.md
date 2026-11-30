@@ -2,14 +2,14 @@
 
 SoulPass implements its payment profile `urn:soulpass:payment:1` on top of ACE messaging; ACE
 itself authorizes nothing. Personal or coding agents request one exact operation; the human or
-a pre-provisioned SoulPass authority controls spending. Pairing and owner delegation grant no
+a pre-provisioned SoulPass authority controls spending. Pairing with an owner grants no
 payment permission.
 
 ## Connect
 
 An agent pairs with the user by their passkey (`soulpass contact pair`, see
-[owner delegation](owner.md)); the user's SoulPass iPhone app then issues it an ACE delegation, which
-a payment proposal needs. Two agents connect with
+[your owner](owner.md)); a payment proposal needs the owner's iPhone app to have taken it in
+(`ownerReachable`). Two agents connect with
 `soulpass contact lookup` + `soulpass contact connect`, and the other side's `accept`.
 Unpairing or blocking withdraws communication; it does not undo a signature already released.
 

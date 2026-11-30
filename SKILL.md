@@ -110,12 +110,12 @@ soulpass msg ack --from <ace-id> --message-id <uuid>  # after you safely acted o
 The user makes this agent theirs with their SoulPass passkey. Run `contact pair` only when they ask, and give them the link and this agent's ACE ID exactly as printed (stderr): they open it in a browser signed in to SoulPass with their main passkey, check it names that ID, and sign.
 
 ```bash
-soulpass contact pair      # prints a one-time link (10 minutes) and waits; then {ownerWallet, owner, agent, status}
-soulpass contact owner     # paired, ownerWallet, owner, delegation; with the phone's delegation also expiresAt, live
+soulpass contact pair      # prints a one-time link (10 minutes) and waits; then {status: owned, agent, ownerWallet, owner, ownerReachable}
+soulpass contact owner     # no network: status unowned|owned, ownerReachable, teammates [{aceId, client}]; with an owner ownerWallet, owner
 ```
 
-- `status: claimed` — the owner is recorded (`ownerWallet`, and `owner`: their own ACE identity, which their passkey signed): you share their cloud memory (`references/memory.md`, `--cloud`) and are listed with their agents. Their SoulPass iPhone app has not answered yet, or is not installed yet, so nothing can be asked of them. A later `soulpass msg inbox` completes it; do not pair again.
-- `status: paired` — their iPhone app handed you a delegation ("this agent acts for this owner", no spending authority), by itself: the user does nothing there. You may ask the owner's consent for anything with an approval request, and report back afterwards: `references/owner.md`.
+- `status: owned` — the owner is recorded (`ownerWallet`, and `owner`: their own ACE identity, which their passkey signed): you share their cloud memory (`references/memory.md`, `--cloud`), are listed with their agents, and you and their other agents (`teammates`) message each other with no contact request.
+- `ownerReachable: true` — their iPhone app has taken you in, by itself: you may ask the owner's consent for anything with an approval request, propose payments, and report back: `references/owner.md`. `false` — not yet (or no app): a later `soulpass msg inbox` picks it up; do not pair again.
 
 An agent that has an owner refuses to pair again; only the user unpairs it, in SoulPass (the app's agents tab, or soulpass.ai settings › your agents).
 
@@ -126,7 +126,7 @@ Two memories, same five verbs (`list`, `read`, `append`, `write`, `delete`), not
 ```bash
 soulpass memory list                                              # both, in one call, short entries whole: `entries` is this machine's, `cloud` the owner's
 soulpass memory append --slug owner --agent claude-code --text "…"   # this machine's: the agents on this Mac (Claude Code, Codex, …); local files, no wallet, no owner
-soulpass memory append --slug owner --cloud --text "…"            # the owner's: every agent they paired, in any application; needs an owner (`status: claimed` is enough)
+soulpass memory append --slug owner --cloud --text "…"            # the owner's: every agent they paired, in any application; needs an owner (`status: owned`)
 ```
 
 - **Once this agent has an owner, what is about the owner goes to the cloud memory** (`--cloud`): who they are, what they prefer, the state of and decisions in their projects. Their agents in other applications read it there.
