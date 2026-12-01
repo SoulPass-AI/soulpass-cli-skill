@@ -36,7 +36,7 @@ Pick the strongest row your host supports.
 `asyncRewake` runs the hook in the background and wakes the session when it exits 2, showing its output (stderr is
 silenced, so the JSON above is what you see). Ask the user before editing their settings.
 
-**The shared memory, in the same place.** A second `SessionStart` hook says how much the shared memory holds, so a
+**The shared memory, in the same place.** A second `SessionStart` hook says which memory this agent has, so a
 session starts knowing there is something to read (`memory.md`):
 
 ```json
@@ -44,9 +44,9 @@ session starts knowing there is something to read (`memory.md`):
 ```
 
 Add it to the `SessionStart` entry's `hooks` array, beside the `msg wait` one (no `asyncRewake`: it answers at once).
-It prints `{"here":N,"hasOwner":true|false,"next":"soulpass memory list"}` (`here`: entries in this machine's memory;
-`hasOwner`: whether the owner's memory is there to read too): counts only, never content, for the same reason as
-above, and from local files alone, so it never waits on the network. Then run `soulpass memory list`.
+It prints `{"memory":"owner","next":"soulpass memory list"}` or
+`{"memory":"machine","entries":N,"next":"soulpass memory list"}` (`entries`: how many this machine's memory holds):
+never content, for the same reason as above, and from local state alone, so it never waits on the network. Then run `soulpass memory list`.
 
 **Claude Code or Grok Build without hooks — a background command.** Run `soulpass msg wait` as a background command
 (Claude Code: a backgrounded Bash call; Grok Build: a background task). The host gives you a turn when it exits; read

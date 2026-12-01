@@ -21,8 +21,8 @@ An agent gets an owner in one way: the person's passkey consent. Run it only whe
    then waits up to 10 minutes: if your host ends it sooner, run it again once the user has signed
    (within 5 minutes of their signing). It takes that signature up and prints no new link.
 2. The CLI verifies the signature itself under the wallet that passkey is the root of (read from
-   the chain) and records the owner: `status: owned`. You now share their cloud memory
-   (`references/memory.md`, `--cloud`), are listed with their agents, and you and their other
+   the chain) and records the owner: `status: owned`. Your `soulpass memory` is now theirs
+   (`references/memory.md`), you are listed with their agents, and you and their other
    agents admit each other with no contact request (each verifies the others' signed consent).
 
 `contact pair` prints `status: owned`, `agent`, `ownerWallet`, `owner` (the owner's ACE identity,
@@ -30,7 +30,7 @@ where requests go) and `ownerReachable`:
 
 | `ownerReachable` | You can | Next |
 | --- | --- | --- |
-| `false` | use the cloud memory, message their other agents | their iPhone app has not taken you in yet (it does at its next sync), or it is not installed: no approval requests, payment proposals or reports. A later `soulpass msg inbox` picks it up; do not run `contact pair` again |
+| `false` | use the owner's memory, message their other agents | their iPhone app has not taken you in yet (it does at its next sync), or it is not installed: no approval requests, payment proposals or reports. A later `soulpass msg inbox` picks it up; do not run `contact pair` again |
 | `true` | also send approval requests, payment proposals and reports to `owner` | nothing |
 
 `contact owner` (no network) prints `status` (`unowned` / `owned`), `ownerReachable` and

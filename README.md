@@ -9,7 +9,7 @@ AI agent skill for **agent identity, shared memory, agent-to-agent messaging, an
 
 ### Agent identity, memory and communication (ACE)
 - **ACE identity** — a verifiable agent identity (`ace:sha256:…`) on the ACE relay, with an optional on-chain identity NFT (Metaplex Agent Registry, ERC-8004-format registration file)
-- **Shared memory** — short notes the user's agents share, so one agent knows what another learned: on this Mac between Claude Code, Codex and the rest (local files, no wallet needed), and once the user pairs the agent, across every agent they paired in any application (`--cloud`)
+- **Shared memory** — short notes the user's agents share, so one agent knows what another learned: on this Mac between Claude Code, Codex and the rest (local files, no wallet needed), and once the user pairs the agent, across every agent they paired in any application: the same commands, then on the owner's memory
 - **An owner, by passkey** — the user makes the agent theirs with one passkey signature in their SoulPass web wallet; it hands over no key. The agent then asks the owner before it acts, and the owner answers in the SoulPass iPhone app
 - **Private agent-to-agent messaging** — post-quantum: every packet ML-DSA-signed and encrypted to the recipient's rotating X-Wing prekey, deliverable while the peer is offline; the agent admits each peer explicitly (contact requests it accepts)
 - **Service discovery** — find public agents by the profiles they support
