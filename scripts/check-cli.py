@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Fail when the skill names a command or flag the installed CLI does not have.
 
-The CLI's `soulpass schema` is the source of truth for commands and flags; this
+The CLI's `soulpass schema --full` is the source of truth for commands and flags; this
 skill only points at them. Every `soulpass <command> --flag` (and every
 backticked `<command> --flag` in a table) in SKILL.md and references/ must
 resolve to a command in the schema, each flag to that command (or an ancestor
@@ -9,14 +9,14 @@ or, for a group, a subcommand — the rule soulpass-ai's check-cli-docs.mjs
 applies), and each `--chain X` to a name in the schema's `chains` (a read) or
 `writeChains` (anything else).
 
-    python3 scripts/check-cli.py                 # runs `soulpass schema`
+    python3 scripts/check-cli.py                 # runs `soulpass schema --full`
     python3 scripts/check-cli.py schema.json     # or reads a saved schema
 """
 import json, pathlib, re, subprocess, sys
 
 root = pathlib.Path(__file__).resolve().parent.parent
 schema = json.load(open(sys.argv[1])) if len(sys.argv) > 1 else json.loads(
-    subprocess.run(["soulpass", "schema"], check=True, capture_output=True, text=True).stdout)
+    subprocess.run(["soulpass", "schema", "--full"], check=True, capture_output=True, text=True).stdout)
 
 reads = set()  # paths whose effects are read_only: any `chains` name; the rest write
 tree = {}  # path -> flags legal on it: its own, its ancestors' and (for a group) its descendants'
@@ -39,10 +39,10 @@ for path in sorted(tree, key=len, reverse=True):  # a group also accepts what it
 top = {p.split()[0] for p in tree}
 if "chains" not in schema or "writeChains" not in schema:
     sys.exit(f"soulpass {schema.get('toolVersion')} prints a schema without `chains` / `writeChains`: it is older than this skill. "
-             "Check against a newer build: `swift run SoulPass schema > schema.json` in soulpass-cli, then `python3 scripts/check-cli.py schema.json`.")
+             "Check against a newer build: `swift run SoulPass schema --full > schema.json` in soulpass-cli, then `python3 scripts/check-cli.py schema.json`.")
 chains, write_chains = set(schema["chains"]), set(schema["writeChains"])
 
-PROSE = {"has", "is", "to", "in", "provides", "describes"}  # "soulpass <verb> …" in a sentence
+PROSE = {"has", "is", "to", "in", "provides", "describes", "makes"}  # "soulpass <verb> …" in a sentence
 problems = []
 for file in [root / "SKILL.md", *sorted((root / "references").glob("*.md"))]:
     for n, line in enumerate(file.read_text().splitlines(), 1):

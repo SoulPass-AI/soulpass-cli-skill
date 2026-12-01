@@ -1,6 +1,6 @@
 # DeFi & Trading Cookbook
 
-Operational wisdom for DeFi on Solana via SoulPass CLI. For command syntax and parameters, run `soulpass schema --summary`, then `soulpass schema --command "<path>"`.
+Operational wisdom for DeFi on Solana via SoulPass CLI. For command syntax and parameters, run `soulpass schema`, then `soulpass schema --command "<path>"`.
 
 ## Table of Contents
 
