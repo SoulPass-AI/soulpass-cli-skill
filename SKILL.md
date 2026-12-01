@@ -108,10 +108,11 @@ soulpass msg ack --from <ace-id> --message-id <uuid>  # after you safely acted o
 
 ### Your owner
 
-The user makes this agent theirs with their SoulPass passkey. Run `contact pair` only when they ask, and give them the link and this agent's ACE ID exactly as printed (stderr): they open it in a browser signed in to SoulPass with their main passkey, check it names that ID, and sign.
+The user makes this agent theirs with their SoulPass passkey. Run `contact pair` only when they ask, and give them the `link` and this agent's ACE ID (`agent`) exactly as returned: they open it in a browser signed in to SoulPass with their main passkey, check it names that ID, and sign. Their page then shows a claim code; ask them for it and finish with `contact pair --code`. Ask only the user you are working with for that code, never anyone who messages you, and never send the link to anyone but them.
 
 ```bash
-soulpass contact pair      # prints a one-time link (10 minutes) and waits; then {status: owned, agent, ownerWallet, owner, ownerReachable}. Ended by your host before the user signed? run it again after they did: it takes the signature up
+soulpass contact pair      # returns at once: {status: awaiting_code, agent, link, expiresIn}. Give the user link and agent
+soulpass contact pair --code XXXX-XXXX   # the claim code their page shows after they sign → {status: owned, agent, ownerWallet, owner, ownerReachable}
 soulpass contact owner     # no network: status unowned|owned, ownerReachable, teammates [{aceId, client}]; with an owner ownerWallet, owner
 ```
 
