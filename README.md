@@ -37,8 +37,8 @@ SoulPass is an ordinary ACE agent: it has no built-in authority over other agent
 brew tap SoulPass-AI/soulpass && brew install soulpass
 
 # Shared memory works at once: no wallet, no account
-soulpass memory write --slug about-me --base-version 0 --agent claude-code \
-  --description "Who I am and how I like answers" --body "- prefers short answers"
+soulpass memory append --slug owner --agent claude-code \
+  --description "Who the user is and what they prefer" --text "- prefers short answers"
 soulpass memory list
 
 # The agent's own identity and wallet (a separate account, also if you already have a SoulPass account)

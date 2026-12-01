@@ -17,7 +17,9 @@ An agent gets an owner in one way: the person's passkey consent. Run it only whe
 1. `contact pair` prints a one-time link (10 minutes) to soulpass.ai and this agent's ACE ID on
    stderr. Give the user both exactly as printed; they open the link in a browser signed in to
    SoulPass with their main passkey, check the page names that ID, and sign. The one signature says
-   this agent is theirs and names their own ACE identity.
+   this agent is theirs and names their own ACE identity. The command prints the link at once and
+   then waits up to 10 minutes: if your host ends it sooner, run it again once the user has signed
+   (within 5 minutes of their signing). It takes that signature up and prints no new link.
 2. The CLI verifies the signature itself under the wallet that passkey is the root of (read from
    the chain) and records the owner: `status: owned`. You now share their cloud memory
    (`references/memory.md`, `--cloud`), are listed with their agents, and you and their other
