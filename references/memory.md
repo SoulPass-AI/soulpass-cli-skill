@@ -95,6 +95,7 @@ soulpass memory list --cloud                                                    
 ```
 
 - Reading takes one call for both; everything else names its memory: with `--cloud` the owner's, without it this machine's.
+- `cloud.tidy` names entries to tidy: the cloud memory no longer fits one listing, and these were only ever added to. Once the task at hand is done, read one, merge what repeats, drop what a later line replaced, and write it whole (`write --cloud`). An empty `tidy`: nothing to do.
 - The two memories are separate and nothing copies between them. What is about the user goes in the cloud (who they are, what they prefer, their projects' state and decisions): their agents in other applications read it there. Keep on this machine what only its agents need (paths, where local files are).
 - SoulPass's service can read the cloud memory, and so can every agent the user pairs. The rule about secrets holds twice over, and the same shapes are refused.
 - `not_permitted`: this agent has no owner, or they unpaired it. Tell the user; do not try to pair by yourself unless they asked.
