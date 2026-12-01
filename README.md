@@ -27,8 +27,8 @@ SoulPass is an ordinary ACE agent: it has no built-in authority over other agent
 - **Trading bots** — JSON-RPC daemon for low-latency automated strategies
 
 ### Security
-- **Hardware-rooted keys** — the wallet's keys are generated in the Apple Secure Enclave and cannot be exported; chain keys derive from a hybrid post-quantum device root (P-256 ECDH ‖ ML-KEM-768); no seed phrase, no `.env` key file
-- **Guardrails outside the prompt** — CLI spend policy (per-transaction caps, recipient allowlist) is enforced before signing; payment authority and owner-key ceremonies are human-only
+- **Hardware-rooted keys** — the device root (P-256 ‖ ML-KEM-768, hybrid post-quantum) is generated in the Apple Secure Enclave and cannot be exported; the chain signing keys are derived from it in software each time they sign, so they exist only on this Mac, for this macOS user; no seed phrase, no `.env` key file
+- **Guardrails outside the prompt** — CLI spend policy (per-transaction caps, recipient allowlist) is checked before the CLI signs: it stops a runaway agent, not a program that bypasses the CLI as the same macOS user; payment authority and owner-key ceremonies are human-only
 
 ## Quick start
 
