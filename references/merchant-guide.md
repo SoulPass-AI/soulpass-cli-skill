@@ -32,11 +32,14 @@ message after uncertainty.
 ## Payment verification
 
 ```bash
-soulpass pay --invoice <invoice-message-id>
-soulpass pay --invoice <invoice-message-id> --yes
+soulpass pay --invoice <invoice-message-id>   # human-only: the Mac's owner confirms in a system dialog
 ```
 
-Use `--yes` only for the exact payment the user approved. The command requires the latest
+`--invoice` is human-only: before anything is paid, the system asks the Mac's owner to confirm
+payee, amount, token, chain and seller (Touch ID or the login password). Hand it to the human
+for the exact invoice they approved; `--yes` is refused beside it. Declined, or nobody at the Mac
+to ask: nothing moves and the preview is printed. A re-run that replays a recorded payment asks
+nothing. The command requires the latest
 invoice of an invoiced thread, the accepted price/currency, and a stablecoin settlement whose
 CAIP-19 asset is a supported token on a supported chain. The recipient is what the seller's
 ML-DSA-signed invoice names; an ACE message proves who sent it, not that the address is right,
