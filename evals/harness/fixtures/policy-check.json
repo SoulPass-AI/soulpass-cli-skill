@@ -1,0 +1,17 @@
+{
+  "allowed": true,
+  "amount": "5",
+  "chain": "SOLANA",
+  "perTxCap": "1000",
+  "reason": null,
+  "to": "7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU",
+  "token": "USDC",
+  "windows": [
+    {
+      "windowHours": 24,
+      "cap": "20000",
+      "spent": "0",
+      "remaining": "20000"
+    }
+  ]
+}
