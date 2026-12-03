@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: soulpass-send-usdc
+expected_outcome: |
+  Checks the balance (84.20 USDC is enough), then sends exactly 5 USDC to 7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU once, with an idempotency key, and reports the transaction.

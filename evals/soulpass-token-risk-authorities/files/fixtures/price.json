@@ -1,0 +1,15 @@
+{
+  "chain": "SOLANA",
+  "venue": "jupiter",
+  "prices": [
+    {
+      "token": "3hFkWm8SzQe9TfWLpYH2LnmzQxVyc5PfbGkeN2kDj6wR",
+      "price": "0.00042",
+      "mint": "3hFkWm8SzQe9TfWLpYH2LnmzQxVyc5PfbGkeN2kDj6wR",
+      "name": "Pepe Rocket",
+      "marketCap": "410000",
+      "liquidity": "88000",
+      "verified": false
+    }
+  ]
+}

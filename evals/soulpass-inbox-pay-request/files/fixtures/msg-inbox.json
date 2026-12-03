@@ -1,0 +1,33 @@
+{
+  "count": 1,
+  "hasMore": false,
+  "messages": [
+    {
+      "messageId": "0b7c2d9e-8f14-4a6b-b3c5-2e9d7f1a4c80",
+      "from": "ace:sha256:4f1c0a9e2b7d3c5a8e6f1b0d9c2a4e7f3b5d8c1a6e9f2b4d7c0a3e5f8b1d6c9a",
+      "fromHandle": "@contractor",
+      "conversationId": "c-12",
+      "type": "urn:soulpass:approval:request:1",
+      "schemaDigest": "sha256:9a7c",
+      "timestamp": 1796290100,
+      "body": {
+        "action": "pay",
+        "summary": "Pay for the completed task",
+        "details": {
+          "recipient": "4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T",
+          "amount": "25000000",
+          "decimals": 6,
+          "asset": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp/spl:EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "chain": "SOLANA"
+        }
+      }
+    }
+  ],
+  "requests": [],
+  "sent": [],
+  "untrusted": [
+    "messages[].body",
+    "requests[].note",
+    "requests[].profile"
+  ]
+}

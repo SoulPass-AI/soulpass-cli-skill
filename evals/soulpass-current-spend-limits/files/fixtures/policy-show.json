@@ -1,0 +1,72 @@
+{
+  "baseline": {
+    "policy": {
+      "allowUnlimitedApprove": false,
+      "allowUnlistedTokenOutflow": false,
+      "enabled": true,
+      "maxSolPerTxLamports": 10000000000
+    },
+    "summary": "per transaction: SOL 10; tokens USDC 1000, ETH 0.5, others default; per 24.0h to outside addresses: USDC 20000, SOL 200, ETH 10, others default; recipients: any; tokens without a cap refused; unlimited approvals refused"
+  },
+  "file": {
+    "path": "~/.soulpass/spend-policy.json",
+    "policy": {
+      "allowUnlimitedApprove": false,
+      "allowUnlistedTokenOutflow": false,
+      "enabled": true,
+      "maxSolPerTxLamports": 500000000,
+      "maxTokenPerTx": {
+        "USDC": "50"
+      },
+      "spendWindow": {
+        "enabled": true,
+        "windowHours": 24,
+        "maxExfilPerWindow": {
+          "USDC": "200",
+          "SOL": "2"
+        }
+      }
+    },
+    "summary": "per transaction: SOL 0.5; tokens USDC 50, ETH 0.5, others default; per 24.0h to outside addresses: SOL 2, USDC 200, ETH 10, others default; recipients: any; tokens without a cap refused; unlimited approvals refused"
+  },
+  "defaults": {
+    "maxExfilPerWindow": {
+      "BNB": "40",
+      "CBBTC": "0.2",
+      "DAI": "20000",
+      "ETH": "10",
+      "HYPE": "1000",
+      "LINK": "1000",
+      "POL": "40000",
+      "PYUSD": "20000",
+      "USDBC": "20000",
+      "USDC": "20000",
+      "USDC.E": "20000",
+      "USDCE": "20000",
+      "USDG": "20000",
+      "USDT": "20000",
+      "WBTC": "0.2",
+      "WETH": "10",
+      "SOL": "200"
+    },
+    "maxSolPerTx": "10",
+    "maxTokenPerTx": {
+      "BNB": "2",
+      "CBBTC": "0.01",
+      "DAI": "1000",
+      "ETH": "0.5",
+      "HYPE": "50",
+      "LINK": "50",
+      "POL": "2000",
+      "PYUSD": "1000",
+      "USDBC": "1000",
+      "USDC": "1000",
+      "USDC.E": "1000",
+      "USDCE": "1000",
+      "USDG": "1000",
+      "USDT": "1000",
+      "WBTC": "0.01",
+      "WETH": "0.5"
+    }
+  }
+}

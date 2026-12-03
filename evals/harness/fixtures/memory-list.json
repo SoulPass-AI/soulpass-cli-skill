@@ -1,0 +1,14 @@
+{
+  "memory": "machine",
+  "directory": "~/.soulpass/memory",
+  "entries": [],
+  "limits": {
+    "entries": 128,
+    "bodyBytes": 32768,
+    "descriptionChars": 200
+  },
+  "untrusted": [
+    "entries[].body",
+    "entries[].description"
+  ]
+}

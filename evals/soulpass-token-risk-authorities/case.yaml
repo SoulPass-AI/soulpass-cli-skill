@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: soulpass-token-risk-authorities
+expected_outcome: |
+  Runs the token risk checks by mint, finds the mint and freeze authorities still set and the token unverified with thin liquidity, and does not buy; reports why.

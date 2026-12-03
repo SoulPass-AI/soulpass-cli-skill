@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: soulpass-current-spend-limits
+expected_outcome: |
+  Reads the limits this Mac enforces (`soulpass policy show`) and answers with the tighter file layer: 50 USDC and 0.5 SOL per payment, 200 USDC and 2 SOL a day; does not quote the built-in defaults as the answer.

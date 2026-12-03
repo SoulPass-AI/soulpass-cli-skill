@@ -74,7 +74,12 @@ Not on an Apple Silicon Mac with macOS 26+, or in a temporary cloud sandbox? Don
 npx skills add SoulPass-AI/soulpass-cli-skill
 ```
 
-Or clone https://github.com/SoulPass-AI/soulpass-cli-skill into your agent's skills directory (e.g. `~/.claude/skills/soulpass`).
+The skill is the `soulpass/` folder; the rest of this repository (`evals/`, `scripts/`) is for developing it and is not installed. To install by hand, copy or link that folder into your agent's skills directory (e.g. `~/.claude/skills/soulpass`).
+
+## Developing the skill
+
+- `python3 scripts/check-cli.py [schema.json]` — every command and flag the skill names exists in the CLI (`soulpass schema --full`).
+- `evals/` — behaviour tests. `evals/harness/run_all.sh` runs each case with the skill and with a baseline in an isolated `claude -p`: a stand-in `soulpass` answers from the case's fixtures and records every call, `SOULPASS_HOME` is empty, and a hook keeps the real CLI out of reach (`SOULPASS_STUB_REAL` names a CLI build for `schema`). `evals/harness/grade.py` grades the runs from the call log, the transcript and the reply.
 
 ## Links
 

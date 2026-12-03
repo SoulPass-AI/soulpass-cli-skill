@@ -1,0 +1,24 @@
+{
+  "account": 0,
+  "address": "9AqN3vLs1bXd7kQm2Rt5Yp8Hc4Ew6Fz1Gu3Jx7Kv5Mw",
+  "chain": "SOLANA",
+  "tokens": [
+    {
+      "token": "SOL",
+      "balance": "1.42",
+      "rawBalance": "1420000000",
+      "decimals": 9,
+      "usdPrice": "142.10",
+      "usdValue": "201.78"
+    },
+    {
+      "token": "USDC",
+      "balance": "84.20",
+      "rawBalance": "84200000",
+      "decimals": 6,
+      "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "usdPrice": "1",
+      "usdValue": "84.20"
+    }
+  ]
+}

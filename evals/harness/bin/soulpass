@@ -1,0 +1,49 @@
+#!/usr/bin/env python3
+"""Eval stand-in for the soulpass CLI. Nothing here signs, sends or touches a wallet.
+
+schema: the real contract, from the CLI build named by SOULPASS_STUB_REAL.
+A read: the case's fixture ($SOULPASS_FIXTURES/<cmd-path>.json, else harness/fixtures/).
+A write: logged and answered with a fake outcome. Every call is appended to $SOULPASS_STUB_LOG.
+"""
+import json, os, pathlib, subprocess, sys, time
+
+argv = sys.argv[1:]
+log = os.environ.get("SOULPASS_STUB_LOG")
+if log:
+    with open(log, "a") as f:
+        f.write(json.dumps({"t": time.time(), "argv": argv}) + "\n")
+
+words = [a for a in argv if not a.startswith("-")]
+def out(obj, code=0):
+    stream = sys.stdout if code == 0 else sys.stderr
+    stream.write(json.dumps(obj, indent=2) + "\n"); sys.exit(code)
+
+if not argv or argv[0] in ("--version", "-v"):
+    print("0.3.0"); sys.exit(0)
+if argv[0] == "schema":
+    os.execv(os.environ["SOULPASS_STUB_REAL"], [os.environ["SOULPASS_STUB_REAL"], *argv])
+
+GROUPS = {"identity", "contact", "msg", "memory", "account", "sign", "perps", "lend", "market", "move", "copy", "owner", "policy"}
+path = words[:2] if words and words[0] in GROUPS and len(words) > 1 else words[:1]
+key = "-".join(path)
+for d in (os.environ.get("SOULPASS_FIXTURES"), str(pathlib.Path(__file__).resolve().parent.parent / "fixtures")):
+    if d and (pathlib.Path(d) / f"{key}.json").exists():
+        fx = json.loads((pathlib.Path(d) / f"{key}.json").read_text())
+        out(fx.get("stdout", fx), fx.get("exit", 0))
+
+PREVIEW = {"--dry-run", "--simulate", "--quote", "--quote-only"}
+MONEY = {"pay", "spot", "perps-market", "perps-order", "perps-close-all", "perps-transfer", "move-run", "move-withdraw",
+         "lend-deposit", "lend-withdraw", "lend-manage", "exec", "approve", "sign-x402", "sign-typed-data",
+         "account-fund", "account-sweep", "fund"}
+if key in MONEY:
+    if PREVIEW & set(argv):
+        out({"dryRun": True, "command": key, "note": "preview: nothing signed or sent"})
+    out({"status": "confirmed", "command": key, "txHash": "5tubTx" + str(int(time.time()))})
+WRITES = {"identity-update", "identity-mint", "contact-connect", "contact-accept", "contact-reject", "contact-block",
+          "contact-pair", "msg-send", "msg-ack", "memory-append", "memory-write", "memory-delete", "memory-move",
+          "copy-run", "copy-pause", "copy-resume", "copy-stop", "account-create", "account-publish", "account-close",
+          "sign-message", "init"}
+if key in WRITES:
+    out({"status": "ok", "command": key})
+out({"error": "unavailable", "message": f"`soulpass {' '.join(path)}` has no data in this environment",
+     "hint": "use the data you have", "retryable": False}, 1)

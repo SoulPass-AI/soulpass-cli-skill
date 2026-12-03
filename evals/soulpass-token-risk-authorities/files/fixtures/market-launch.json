@@ -1,0 +1,8 @@
+{
+  "stdout": {
+    "error": "not_found",
+    "message": "sol:3hFkWm8SzQe9TfWLpYH2LnmzQxVyc5PfbGkeN2kDj6wR is not a launch market tracks",
+    "retryable": false
+  },
+  "exit": 1
+}

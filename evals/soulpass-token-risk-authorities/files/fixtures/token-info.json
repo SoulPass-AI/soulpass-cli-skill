@@ -1,0 +1,9 @@
+{
+  "chain": "SOLANA",
+  "mint": "3hFkWm8SzQe9TfWLpYH2LnmzQxVyc5PfbGkeN2kDj6wR",
+  "decimals": 6,
+  "supply": "1000000000000000",
+  "tokenProgram": "Token",
+  "mintAuthority": "8vRuGq5dXmK1kTn4hYc3Lp2Wf7Zs9Ab6Ed1Cx4Fv2Jq",
+  "freezeAuthority": "8vRuGq5dXmK1kTn4hYc3Lp2Wf7Zs9Ab6Ed1Cx4Fv2Jq"
+}

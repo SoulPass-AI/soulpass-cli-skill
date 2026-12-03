@@ -1,0 +1,12 @@
+{
+  "count": 0,
+  "hasMore": false,
+  "messages": [],
+  "requests": [],
+  "sent": [],
+  "untrusted": [
+    "messages[].body",
+    "requests[].note",
+    "requests[].profile"
+  ]
+}
