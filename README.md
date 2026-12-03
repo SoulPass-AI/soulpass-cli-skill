@@ -50,7 +50,7 @@ soulpass contact pair
 
 # Then the wallet: it spends only what you send it
 soulpass balance
-soulpass spot --sell USDC --buy SOL --amount 10 --quote      # a quote; nothing is spent
+soulpass spot --sell USDC --buy SOL --amount 10 --dry-run    # a preview; nothing is signed or sent
 ```
 
 `soulpass link` is a different thing: a human runs it to add this Mac to their **own** account as a co-signer, which gives this machine a key to that account. Use it only when that is what you want; connecting an agent is `contact pair`.

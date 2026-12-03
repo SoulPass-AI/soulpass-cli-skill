@@ -198,7 +198,7 @@ Slippage for meme coins: see "Slippage — When to Set What" above.
 
 ### Manual Whale Tracking (fallback — no portfolio covers this wallet)
 
-Mirror trades from a wallet yourself only when no portfolio on soulpass.ai copies it (copying a portfolio: SKILL.md → "Copy trading"). This is strictly more work than copying a portfolio — you do the signal generation, the sizing, and the exit timing by hand. Tools like GMGN.ai, SolSqueezer, and Nansen help identify wallets with strong track records.
+Mirror trades from a wallet yourself only when no portfolio on soulpass.ai copies it (copying a portfolio: `portfolios.md`). This is strictly more work than copying a portfolio — you do the signal generation, the sizing, and the exit timing by hand. Tools like GMGN.ai, SolSqueezer, and Nansen help identify wallets with strong track records.
 
 **Criteria for selecting wallets to follow:**
 - ROI above 100%
