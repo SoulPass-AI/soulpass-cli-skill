@@ -3,7 +3,7 @@
 
 The CLI's `soulpass schema --full` is the source of truth for commands and flags; this
 skill only points at them. Every `soulpass <command> --flag` (and every
-backticked `<command> --flag` in a table) in SKILL.md and references/ must
+backticked `<command> --flag` in a table) in SKILL.md, README.md and references/ must
 resolve to a command in the schema, each flag to that command (or an ancestor
 or, for a group, a subcommand — the rule soulpass-ai's check-cli-docs.mjs
 applies), and each `--chain X` to a name in the schema's `chains` (a read) or
@@ -44,7 +44,7 @@ chains, write_chains = set(schema["chains"]), set(schema["writeChains"])
 
 PROSE = {"has", "is", "to", "in", "provides", "describes", "makes"}  # "soulpass <verb> …" in a sentence
 problems = []
-for file in [root / "SKILL.md", *sorted((root / "references").glob("*.md"))]:
+for file in [root / "SKILL.md", root / "README.md", *sorted((root / "references").glob("*.md"))]:
     for n, line in enumerate(file.read_text().splitlines(), 1):
         spans = [m for m in re.findall(r"`([^`]+)`", line) if m.split()[0] in top]
         spans += [m[len("soulpass "):] for m in re.findall(r"(?<!\[)soulpass [^`|\n;#]*", line)]  # not `[soulpass markets · …]`, a quoted block's header
