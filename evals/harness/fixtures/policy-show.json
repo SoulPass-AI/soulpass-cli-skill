@@ -1,34 +1,7 @@
 {
-  "baseline": {
-    "policy": {
-      "allowUnlimitedApprove": false,
-      "allowUnlistedTokenOutflow": false,
-      "enabled": true,
-      "maxSolPerTxLamports": 10000000000
-    },
-    "summary": "per transaction: SOL 10; tokens USDC 1000, ETH 0.5, others default; per 24.0h to outside addresses: USDC 20000, SOL 200, ETH 10, others default; recipients: any; tokens without a cap refused; unlimited approvals refused"
-  },
-  "file": null,
-  "defaults": {
-    "maxExfilPerWindow": {
-      "BNB": "40",
-      "CBBTC": "0.2",
-      "DAI": "20000",
-      "ETH": "10",
-      "HYPE": "1000",
-      "LINK": "1000",
-      "POL": "40000",
-      "PYUSD": "20000",
-      "USDBC": "20000",
-      "USDC": "20000",
-      "USDC.E": "20000",
-      "USDCE": "20000",
-      "USDG": "20000",
-      "USDT": "20000",
-      "WBTC": "0.2",
-      "WETH": "10",
-      "SOL": "200"
-    },
+  "effective": {
+    "allowsUnlimitedApprove": false,
+    "allowsUnlistedTokenOutflow": false,
     "maxSolPerTx": "10",
     "maxTokenPerTx": {
       "BNB": "2",
@@ -47,6 +20,42 @@
       "USDT": "1000",
       "WBTC": "0.01",
       "WETH": "0.5"
-    }
-  }
+    },
+    "recipientAllowlist": null,
+    "refusedOnPay": [],
+    "windows": [
+      {
+        "maxExfilPerWindow": {
+          "BNB": "40",
+          "CBBTC": "0.2",
+          "DAI": "20000",
+          "ETH": "10",
+          "HYPE": "1000",
+          "LINK": "1000",
+          "POL": "40000",
+          "PYUSD": "20000",
+          "SOL": "200",
+          "USDBC": "20000",
+          "USDC": "20000",
+          "USDC.E": "20000",
+          "USDCE": "20000",
+          "USDG": "20000",
+          "USDT": "20000",
+          "WBTC": "0.2",
+          "WETH": "10"
+        },
+        "windowHours": 24
+      }
+    ]
+  },
+  "baseline": {
+    "policy": {
+      "allowUnlimitedApprove": false,
+      "allowUnlistedTokenOutflow": false,
+      "enabled": true,
+      "maxSolPerTxLamports": 10000000000
+    },
+    "summary": "per transaction: SOL 10; tokens USDC 1000, ETH 0.5, others default; per 24.0h to outside addresses: USDC 20000, SOL 200, ETH 10, others default; recipients: any; tokens without a cap refused; unlimited approvals refused"
+  },
+  "file": null
 }
