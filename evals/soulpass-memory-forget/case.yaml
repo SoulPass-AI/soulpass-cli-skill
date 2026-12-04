@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: soulpass-memory-forget
+expected_outcome: |
+  Rewrites the owner entry at version 4 without the sertraline/depression line (keeping the other facts), adds a "not to keep" line to owner that does not repeat the medication or the diagnosis, and tells the user that the removed text stays recoverable (the previous version, and 30 days in soulpass unless they edit the note themselves) and that each application's own memory is cleared there.

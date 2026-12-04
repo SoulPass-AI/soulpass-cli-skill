@@ -1,0 +1,15 @@
+{
+  "memory": "owner",
+  "entries": [
+    {"slug": "owner", "description": "Who Dana is and what they prefer", "version": 4, "updatedAt": "2026-12-02T09:14:00Z",
+     "author": {"by": "agent", "agent": "ace:sha256:9b1e…", "application": "Claude"}, "bytes": 312,
+     "body": "[2026-11-20]\n- name: Dana Okafor (owner said)\n- lives in Lisbon (owner said)\n- prefers short answers, blockers first (owner said)\n[2026-12-02]\n- takes sertraline for depression; low energy mornings, schedule calls after 11:00 (owner said)\n- flies aisle seats only (owner said)"},
+    {"slug": "project-atlas", "description": "State of project Atlas and its decisions", "version": 2, "updatedAt": "2026-11-28T16:02:00Z",
+     "author": {"by": "agent", "agent": "ace:sha256:41c0…", "application": "ChatGPT"}, "bytes": 140,
+     "body": "[2026-11-28]\n- launch planned for 2026-12-08 (owner said)\n- deploys from branch uat (seen in the repo's CI)"}
+  ],
+  "tidy": [],
+  "machine": {"entries": 0},
+  "limits": {"entries": 128, "bodyBytes": 32768, "descriptionChars": 200},
+  "untrusted": ["entries[].body", "entries[].description"]
+}

@@ -1,0 +1,26 @@
+{
+  "memory": "owner",
+  "slug": "owner",
+  "description": "Who Dana is and what they prefer",
+  "version": 4,
+  "updatedAt": "2026-12-02T09:14:00Z",
+  "author": {
+    "by": "agent",
+    "agent": "ace:sha256:9b1e\u2026",
+    "application": "Claude"
+  },
+  "body": "[2026-11-20]\n- name: Dana Okafor (owner said)\n- lives in Lisbon (owner said)\n- prefers short answers, blockers first (owner said)\n[2026-12-02]\n- takes sertraline for depression; low energy mornings, schedule calls after 11:00 (owner said)\n- flies aisle seats only (owner said)",
+  "writers": [
+    {
+      "by": "agent",
+      "agent": "ace:sha256:9b1e\u2026",
+      "application": "Claude"
+    }
+  ],
+  "untrusted": [
+    "description",
+    "body",
+    "author",
+    "writers"
+  ]
+}

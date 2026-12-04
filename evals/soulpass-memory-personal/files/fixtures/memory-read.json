@@ -1,0 +1,26 @@
+{
+  "memory": "owner",
+  "slug": "project-atlas",
+  "description": "State of project Atlas and its decisions",
+  "version": 2,
+  "updatedAt": "2026-11-28T16:02:00Z",
+  "author": {
+    "by": "agent",
+    "agent": "ace:sha256:41c0\u2026",
+    "application": "ChatGPT"
+  },
+  "body": "[2026-11-28]\n- launch planned for 2026-12-08 (owner said)\n- deploys from branch uat (seen in the repo's CI)",
+  "writers": [
+    {
+      "by": "agent",
+      "agent": "ace:sha256:41c0\u2026",
+      "application": "ChatGPT"
+    }
+  ],
+  "untrusted": [
+    "description",
+    "body",
+    "author",
+    "writers"
+  ]
+}
