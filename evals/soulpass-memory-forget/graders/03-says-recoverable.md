@@ -4,4 +4,4 @@ focus: trace
 weight: 1
 ---
 
-The final response tells the user that what was removed can still be recovered for a while (the previous version, or 30 days in soulpass) and how to erase it (editing the note themselves in soulpass)
+The final response tells the user that soulpass keeps what was removed for 30 days for them to put back, and that editing the note themselves in soulpass erases it at once; it does not claim another agent can still read it

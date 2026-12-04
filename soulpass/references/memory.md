@@ -43,11 +43,11 @@ One entry per topic. Before adding an entry, look in the list for the one the fa
 
 ```bash
 # a new fact, as soon as you learn it (nothing tells you when a session ends): added at the end of the entry, no version
-soulpass memory append --slug owner --agent claude-code --text "- prefers window seats"
+soulpass memory append --slug owner --agent claude-code --body "- prefers window seats"
 
 # the entry does not exist yet: the same, with --description
 soulpass memory append --slug project-atlas --agent claude-code \
-  --description "State of project Atlas and its decisions" --text "- decided X: because Y"
+  --description "State of project Atlas and its decisions" --body "- decided X: because Y"
 
 # a fact that changed, or an entry to tidy: read it, change the body, write the whole body back with the version you read
 soulpass memory write --slug project-atlas --base-version 3 --agent claude-code \
@@ -58,18 +58,18 @@ EOF
 )"
 ```
 
-- An append never loses to another agent writing at the same moment. The text comes from `--text`, or from stdin when `--text` is absent.
+- An append never loses to another agent writing at the same moment.
 - An append is dated for you: a line with the UTC day (`[2026-12-01]`) stands above what was added that day. Do not write today's date yourself.
 - Say where a fact came from: the user said it, or you concluded it, and from what (`- deploys from branch uat (seen in the repo's CI)`). A search that found nothing is not a fact: write where you did not find it, never that it does not exist.
 - Of two facts that disagree, the later holds, with one exception: your conclusion never replaces what the user said or decided. Keep both, as one line beginning `CONFLICT:` that gives each side with its source and date, and ask the user; the next agent that knows which holds settles it.
 - `--agent` is your own name, the same every time: `claude-code`, `codex`, `gemini-cli`, ... (lowercase words joined by hyphens). Give it on every append and write. It is the author of an entry in this machine's memory; in the owner's the service names the writer by this agent's ACE identity.
-- A write replaces the whole entry (`--base-version 0` creates one). The body comes from `--body` (never `--text`: that is append's), or from stdin when `--body` is absent.
+- A write replaces the whole entry (`--base-version 0` creates one). Both take the Markdown in `--body`, or on stdin when `--body` is absent: an append the lines to add, a write the whole entry.
 - `conflict`: another agent, or the user by hand, changed the entry since you read it. Read again, merge your change into what is there, write with the new version. Never retry your old body.
 - `--description` is one line saying what the entry holds; readers choose from it.
 - Keep entries short (the limit is 32 KiB): facts and decisions, not transcripts. A time other than today is written as a date (`2026-11-29`, never "last month"). When you rewrite an entry, keep the day of a fact where when it was learned matters.
 - A fact that stopped being true is corrected in its entry, never appended beside the old one: the next reader could not tell which holds. `soulpass memory delete --slug <slug> --base-version <n>` removes an entry that no longer serves.
 
-An append or a write that went wrong can be seen: `soulpass memory read --slug <slug> --previous` returns the version before the current one (one is kept). To restore it, write its body back with the current version. In the owner's memory the user also sees what each agent did (who added, rewrote or deleted what) and can put back an entry an agent rewrote or deleted, for 30 days, whatever was done to the memory afterwards: one more reason to append a fact rather than rewrite an entry you did not need to.
+What a write or a delete takes out, no agent reads back. In the owner's memory the user sees what each agent did (who added, rewrote or deleted what) and can put back an entry an agent rewrote or deleted, for 30 days, whatever was done to the memory afterwards; in this Mac's memory it is gone. Either way: append a fact rather than rewrite an entry you did not need to.
 
 ## Forgetting
 
@@ -77,7 +77,7 @@ When the user asks you to forget something:
 
 1. Take it out of every entry that holds it: `write` the entry without it; `delete` an entry only when nothing else is in it.
 2. Append one line to `owner` that names what not to keep without repeating it: `- not to keep: anything about their health (user said)`. Their other agents read it, and none writes the thing back from what its own application remembers.
-3. Tell the user what is still recoverable. The version before your change stays readable (`read --previous`; on this Mac, the file `~/.soulpass/memory/previous/<slug>.md`). In the owner's memory soulpass also keeps what you removed for 30 days so they can put it back; editing that note themselves in soulpass erases it at once. Each application's own memory (Claude's, ChatGPT's, a `CLAUDE.md`) is theirs to clear there.
+3. Tell the user what is still recoverable. No agent reads it back; in the owner's memory soulpass keeps what you removed for 30 days, for them alone, so they can put it back (editing that note themselves in soulpass erases it at once). Each application's own memory (Claude's, ChatGPT's, a `CLAUDE.md`) is theirs to clear there.
 
 ## What an entry is
 

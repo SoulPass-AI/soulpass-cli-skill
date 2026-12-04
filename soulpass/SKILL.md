@@ -132,7 +132,7 @@ An agent that has an owner refuses to pair again; only the user unpairs it, in S
 
 ```bash
 soulpass memory list                                                 # every entry, short ones whole
-soulpass memory append --slug owner --agent claude-code --text "…"   # a new fact
+soulpass memory append --slug owner --agent claude-code --body "…"   # a new fact
 ```
 
 - **Which memory** is in every output's `memory`: `owner` once this agent has an owner (theirs, shared with every agent they paired, anywhere; it needs the network, and a failed call is an error, never an answer from local files), else `machine` (files the agents on this Mac share; no wallet, no network). The commands are the same.
