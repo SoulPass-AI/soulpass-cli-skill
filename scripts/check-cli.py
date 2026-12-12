@@ -43,7 +43,7 @@ if "chains" not in schema or "writeChains" not in schema:
              "Check against a newer build: `swift run SoulPass schema --full > schema.json` in soulpass-cli, then `python3 scripts/check-cli.py schema.json`.")
 chains, write_chains = set(schema["chains"]), set(schema["writeChains"])
 
-PROSE = {"has", "is", "to", "in", "provides", "describes", "makes"}  # "soulpass <verb> …" in a sentence
+PROSE = {"has", "is", "to", "in", "provides", "describes", "makes", "keeps"}  # "soulpass <verb> …" in a sentence
 problems = []
 for file in [skill / "SKILL.md", root / "README.md", *sorted((skill / "references").glob("*.md"))]:
     for n, line in enumerate(file.read_text().splitlines(), 1):
