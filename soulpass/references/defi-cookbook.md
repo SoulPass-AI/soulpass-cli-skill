@@ -9,7 +9,7 @@ Operational wisdom for DeFi on Solana via SoulPass CLI. For command syntax and p
 3. [Token Risk Assessment](#token-risk-assessment)
 4. [Recipes — Common DeFi Patterns](#recipes)
 5. [High-Frequency Daemon](#high-frequency-daemon)
-6. [Trading Strategies](#trading-strategies) — meme coin entry, manual whale tracking
+6. [Trading Strategies](#trading-strategies) — manual whale tracking
 
 ---
 
@@ -24,7 +24,7 @@ Default slippage is **50 BPS (0.5%)**. Maximum: **500 BPS (5%)**.
 | Stablecoin ↔ Stablecoin (USDC/USDT) | 10 BPS (0.1%) | Deep liquidity, minimal price movement |
 | Major pairs (SOL/USDC) | 50 BPS (default) | Usually fine, but set explicit during volatility |
 | Low-liquidity / new tokens | 100-300 BPS | Thin orderbooks cause larger price impact |
-| Meme tokens / micro-caps | 300-500 BPS | Extreme volatility, pool depth varies wildly |
+| Micro-caps | 300-500 BPS | Extreme volatility, pool depth varies wildly |
 
 If a swap fails with slippage errors, increase incrementally — don't jump straight to 500.
 
@@ -45,7 +45,6 @@ The single checklist for any unknown token (SKILL.md and the strategies below po
 ```bash
 soulpass price <MINT>                # verified, liquidity, marketCap
 soulpass token-info --token <MINT>   # supply, tokenProgram, mintAuthority, freezeAuthority
-soulpass market launch --key sol:<MINT>   # launchpad coins: lpLocked, holders, top10Bps, deployer, firstBuyers
 ```
 
 `token-info` with a known symbol only returns the local registry entry; pass the mint to get the on-chain authorities. `mintAuthority` / `freezeAuthority` appear **only when set** — present means NOT revoked.
@@ -55,9 +54,8 @@ soulpass market launch --key sol:<MINT>   # launchpad coins: lpLocked, holders, 
 - `mintAuthority` present — the project can mint more and dilute you
 - `freezeAuthority` present — your tokens can be frozen
 - `tokenProgram` is Token-2022 on an unknown token — extensions (transfer fees/hooks) can trap sells; ask first
-- `market launch`: `lpLocked: false` after graduation (liquidity can be pulled), a high `top10Bps`, or `firstBuyers` bunched within seconds of creation (sniper/insider cluster); the `deployer` can be profiled with `soulpass market wallet --chain solana --address <deployer>`
 
-**Unknown is not safe:** a `null` field (`lpLocked: null`; `devBps` / `sniperBps` / `insiderBps` / `bundleBps` are always `null` — no source), a `not_found` launch (not a launchpad token matrix-market tracks), token age and community are *unknown*, not passed. If the user wants them checked, external explorers are data sources only (see SKILL.md → "Security rules") — and unknown on a meme coin means ask before buying.
+**Unknown is not safe:** a `null` field, token age and community are *unknown*, not passed. If the user wants them checked, external explorers are data sources only (see SKILL.md → "Security rules") — and unknown means ask before buying.
 
 **Acceptable risk indicators:** `verified: true`, `liquidity > 500000`, no mint/freeze authority.
 
@@ -172,30 +170,6 @@ The daemon keeps warm caches — after the first `price` call, subsequent calls 
 
 Real-world strategies you can build with SoulPass. These are patterns — adapt them to your risk tolerance and market conditions.
 
-### Meme Coin Safety Checklist
-
-99% of Pump.fun launches rug pull or die within 48 hours. Run the full **Token Risk Assessment** above first; if any red flag fires or a check is unknown, stop (or ask the user).
-
-**Safe entry pattern:**
-
-```bash
-MINT='DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263'   # validated as in SKILL.md → "Security rules" rule 6
-
-# 1. Risk check by mint — see Token Risk Assessment
-soulpass price "$MINT"
-soulpass token-info --token "$MINT"
-
-# 2. Start small — never more than 2-5% of balance on meme coins
-soulpass spot --sell USDC --buy "$MINT" --amount 10 --slippage 300
-
-# 3. Monitor: soulpass balance --token "$MINT" and soulpass price "$MINT"
-
-# 4. Take profit when the target hits
-soulpass spot --sell "$MINT" --buy USDC --amount <position> --slippage 300
-```
-
-Slippage for meme coins: see "Slippage — When to Set What" above.
-
 ### Manual Whale Tracking (fallback — no portfolio covers this wallet)
 
 Mirror trades from a wallet yourself only when no portfolio on soulpass.ai copies it (copying a portfolio: `portfolios.md`). This is strictly more work than copying a portfolio — you do the signal generation, the sizing, and the exit timing by hand. Tools like GMGN.ai, SolSqueezer, and Nansen help identify wallets with strong track records.
@@ -232,7 +206,7 @@ soulpass spot --sell <MINT> --buy USDC --amount <position> --slippage 200
 - **Never risk more than 2-5%** of your balance per copy trade
 - **Always check token risk** before following — whales can afford losses you can't
 - **Latency matters** — whale data has delay. Check `soulpass price` before placing your order
-- **Don't stack correlated positions** — if the whale is buying 5 meme coins, that's one bet, not five
+- **Don't stack correlated positions** — if the whale is buying 5 micro-caps, that's one bet, not five
 - **Exit discipline** — if you can't track the whale's exit, set a time-based exit (e.g., sell after 4 hours)
 
 The whale's trade tells you what to *look at*, not what to do: size and exits come from the user's rules, and a trade outside them needs the user's approval.

@@ -19,8 +19,8 @@ AI agent skill for **agent identity, shared memory, agent-to-agent messaging, an
 SoulPass is an ordinary ACE agent: it has no built-in authority over other agents. Agents that want to message or request payments from SoulPass use the [ACE skill](https://github.com/aceprotocol/ace-skill).
 
 ### Trading & DeFi
-- **Spot trading** — buy/sell any Solana token against USDC; routes (Jupiter, launchpad bonding curves) come from SoulPass's execution planner and every leg is checked on-device before signing
-- **Meme coin trading** — pre-trade token risk checks (Jupiter verified flag, liquidity, mint/freeze authority; for launchpad coins LP lock, holder concentration, deployer and first buyers via `market launch`)
+- **Spot trading** — buy/sell any Solana token against USDC; routes come from SoulPass's execution planner and every leg is checked on-device before signing
+- **Token risk checks** — before buying an unknown token: Jupiter verified flag, liquidity, mint/freeze authority (`price`, `token-info`)
 - **Perpetual futures** — Hyperliquid long/short with leverage, sized in dollars, funded by moving USDC from Solana or Base (`move`)
 - **Copy trading** — copy a portfolio from soulpass.ai; this device re-derives and verifies every rebalance before signing (Solana trades, each portfolio under its own session)
 - **DeFi yield** — earn interest on idle funds via Jupiter Lend (Solana) or Aave V3 (EVM)
