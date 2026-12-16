@@ -5,6 +5,7 @@
 The wallet's main account (account 0) is for receiving, paying and personal holdings, and is never a portfolio: it cannot be published, and nothing copies it. A portfolio is an account 1 or more (`soulpass account`), holding one strategy's money — one the user manages (`account create --name`, then `account publish` to let others copy it) or a copy of someone else's.
 
 - Trading commands act on the main account unless you pass `--account <i>`.
+- A portfolio the user manages trades spot on Solana only: it has no EVM / Hyperliquid address, so perps and EVM spot stay in the main account.
 - Money moves between the main account and a portfolio only with `account fund` and `account sweep`.
 - `account publish` makes the account's holdings and trades public, and `account close` is final — do either only when the human asked for exactly that.
 
