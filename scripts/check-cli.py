@@ -2,7 +2,7 @@
 """Fail when the skill names a command or flag the installed CLI does not have.
 
 The CLI's `soulpass schema --full` is the source of truth for commands and flags; this
-skill only points at them. Every `soulpass <command> --flag` (and every
+skill only points at them. In code spans and code blocks, every `soulpass <command> --flag` (and every
 backticked `<command> --flag` in a table) in soulpass/SKILL.md, its references/ and README.md must
 resolve to a command in the schema, each flag to that command (or an ancestor
 or, for a group, a subcommand — the rule soulpass-ai's check-cli-docs.mjs
@@ -43,15 +43,22 @@ if "chains" not in schema or "writeChains" not in schema:
              "Check against a newer build: `swift run SoulPass schema --full > schema.json` in soulpass-cli, then `python3 scripts/check-cli.py schema.json`.")
 chains, write_chains = set(schema["chains"]), set(schema["writeChains"])
 
-PROSE = {"has", "is", "to", "in", "provides", "describes", "makes", "keeps"}  # "soulpass <verb> …" in a sentence
 problems = []
 for file in [skill / "SKILL.md", root / "README.md", *sorted((skill / "references").glob("*.md"))]:
+    fenced = False
     for n, line in enumerate(file.read_text().splitlines(), 1):
-        spans = [m for m in re.findall(r"`([^`]+)`", line) if m.split()[0] in top]
-        spans += [m[len("soulpass "):] for m in re.findall(r"(?<!\[)soulpass [^`|\n;#]*", line)]  # not `[soulpass markets · …]`, a quoted block's header
+        if line.lstrip().startswith("```"):
+            fenced = not fenced
+            continue
+        # The product is written soulpass too, so a sentence or a comment that says it names no command.
+        code = re.findall(r"`([^`]+)`", line)
+        spans = [c for c in code if c.split()[0] in top]
+        if fenced:
+            code.append(re.sub(r"(^|\s)#.*", "", line))
+        spans += [m[len("soulpass "):] for c in code for m in re.findall(r"(?<!\[)soulpass [^|\n;]*", c)]  # not `[soulpass markets · …]`, a quoted block's header
         for span in spans:
             words = [w.split("|")[0] for w in span.split()]
-            if not words or not re.fullmatch(r"[a-z][a-z-]*", words[0]) or words[0] in PROSE:
+            if not words or not re.fullmatch(r"[a-z][a-z-]*", words[0]):
                 continue
             path = next((" ".join(words[:k]) for k in (3, 2, 1) if " ".join(words[:k]) in tree), None)
             if path is None:
