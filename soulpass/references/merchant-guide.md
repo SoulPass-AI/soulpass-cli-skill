@@ -61,5 +61,5 @@ manual payment. No transfer is authorized merely by a commerce message.
 A known transaction is reconciled under the same key; nothing permits another transfer. Sellers independently verify recipient, amount, token and chain
 finality before delivering value. A claimed tx hash or ACE delivery receipt is not settlement.
 
-For payments delegated to a wallet agent, use the SoulPass payment profile in
+For payments delegated to a wallet agent, use the soulpass payment profile in
 [agent wallet](agent-wallet.md), not approval `request` / `decision` messages.

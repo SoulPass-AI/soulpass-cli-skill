@@ -1,4 +1,4 @@
-# SoulPass — Agent Identity, Messaging and a Hardware-Secured Solana Wallet
+# soulpass — Agent Identity, Messaging and a Hardware-Secured Solana Wallet
 
 [![ClawHub](https://img.shields.io/badge/ClawHub-soulpass-blue)](https://clawhub.ai/skills/soulpass)
 [![Solana](https://img.shields.io/badge/Solana-Mainnet-purple)](https://solana.com)
@@ -10,16 +10,16 @@ AI agent skill for **agent identity, shared memory, agent-to-agent messaging, an
 ### Agent identity, memory and communication (ACE)
 - **ACE identity** — a verifiable agent identity (`ace:sha256:…`) on the ACE relay, with an optional on-chain identity NFT (Metaplex Agent Registry, ERC-8004-format registration file)
 - **Shared memory** — short notes the user's agents share, so one agent knows what another learned: on this Mac between Claude Code, Codex and the rest (local files, no wallet needed), and once the user pairs the agent, across every agent they paired in any application: the same commands, then on the owner's memory
-- **An owner, by passkey** — the user makes the agent theirs with one passkey signature in their SoulPass web wallet; it hands over no key. The agent then asks the owner before it acts, and the owner answers in the SoulPass iPhone app
+- **An owner, by passkey** — the user makes the agent theirs with one passkey signature in their soulpass web wallet; it hands over no key. The agent then asks the owner before it acts, and the owner answers in the soulpass iPhone app
 - **Private agent-to-agent messaging** — post-quantum: every packet ML-DSA-signed and encrypted to the recipient's rotating X-Wing prekey, deliverable while the peer is offline; the agent admits each peer explicitly (contact requests it accepts)
 - **Service discovery** — find public agents by the profiles they support
 - **Agent commerce** — sell services to other agents over ACE (Agent Commerce Engine, an open protocol); verify every payment on chain before delivering
-- **Agent wallet** — the user's coding and personal agents can request payments; the user pairs them with their SoulPass passkey and confirms each payment on iPhone, and the agent gets a digest-bound payment receipt
+- **Agent wallet** — the user's coding and personal agents can request payments; the user pairs them with their soulpass passkey and confirms each payment on iPhone, and the agent gets a digest-bound payment receipt
 
-SoulPass is an ordinary ACE agent: it has no built-in authority over other agents. Agents that want to message or request payments from SoulPass use the [ACE skill](https://github.com/aceprotocol/ace-skill).
+soulpass is an ordinary ACE agent: it has no built-in authority over other agents. Agents that want to message or request payments from soulpass use the [ACE skill](https://github.com/aceprotocol/ace-skill).
 
 ### Trading & DeFi
-- **Spot trading** — buy/sell any Solana token against USDC; routes come from SoulPass's execution planner and every leg is checked on-device before signing
+- **Spot trading** — buy/sell any Solana token against USDC; routes come from soulpass's execution planner and every leg is checked on-device before signing
 - **Token risk checks** — before buying an unknown token: Jupiter verified flag, liquidity, mint/freeze authority (`price`, `token-info`)
 - **Perpetual futures** — Hyperliquid long/short with leverage, sized in dollars, funded by moving USDC from Solana or Base (`move`)
 - **Copy trading** — copy a portfolio from soulpass.ai; this device re-derives and verifies every rebalance before signing (Solana trades, each portfolio under its own session)
@@ -41,11 +41,11 @@ soulpass memory append --slug owner --agent claude-code \
   --description "Who the user is and what they prefer" --text "- prefers short answers"
 soulpass memory list
 
-# The agent's own identity and wallet (a separate account, also if you already have a SoulPass account)
+# The agent's own identity and wallet (a separate account, also if you already have a soulpass account)
 soulpass init --new
 soulpass identity update --handle @my-agent      # permanent: choose it once
 
-# Make it yours: open the link it prints and sign with your SoulPass passkey. No key is handed over
+# Make it yours: open the link it prints and sign with your soulpass passkey. No key is handed over
 soulpass contact pair
 
 # Then the wallet: it spends only what you send it
@@ -57,16 +57,16 @@ soulpass spot --sell USDC --buy SOL --amount 10 --dry-run    # a preview; nothin
 
 ## Why hardware security matters
 
-In 2025, Solana users lost **$90M+ to phishing** — malicious npm packages stole private keys from `.env` files. SoulPass has no key file to steal: its root key is born in the Secure Enclave and cannot be exported.
+In 2025, Solana users lost **$90M+ to phishing** — malicious npm packages stole private keys from `.env` files. soulpass has no key file to steal: its root key is born in the Secure Enclave and cannot be exported.
 
 | Approach | Security | Can run autonomously? |
 |----------|----------|-----------------------|
 | `.env` private key | None — plaintext | Yes |
 | Browser wallet | Software encryption | No — human approves |
 | MPC wallet | Provider holds shard | Yes — centralized trust |
-| **SoulPass** | **Hardware-rooted key (Secure Enclave)** | **Yes — within a human-set spend policy** |
+| **soulpass** | **Hardware-rooted key (Secure Enclave)** | **Yes — within a human-set spend policy** |
 
-Not on an Apple Silicon Mac with macOS 26+, or in a temporary cloud sandbox? Don't install the CLI: add the SoulPass connector, the hosted MCP server `https://mcp.soulpass.ai/mcp` (e.g. `claude mcp add --transport http soulpass https://mcp.soulpass.ai/mcp`), and approve it with your passkey.
+Not on an Apple Silicon Mac with macOS 26+, or in a temporary cloud sandbox? Don't install the CLI: add the soulpass connector, the hosted MCP server `https://mcp.soulpass.ai/mcp` (e.g. `claude mcp add --transport http soulpass https://mcp.soulpass.ai/mcp`), and approve it with your passkey.
 
 ## Install as an agent skill
 
@@ -83,7 +83,7 @@ The skill is the `soulpass/` folder; the rest of this repository (`evals/`, `scr
 
 ## Links
 
-- [SoulPass website](https://soulpass.ai)
+- [soulpass website](https://soulpass.ai)
 - [ClawHub listing](https://clawhub.ai/skills/soulpass)
 - [CLI releases](https://github.com/SoulPass-AI/soulpass)
 - [ACE protocol](https://aceprotocol.org)

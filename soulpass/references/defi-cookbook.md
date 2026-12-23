@@ -1,6 +1,6 @@
 # DeFi & Trading Cookbook
 
-Operational wisdom for DeFi on Solana via SoulPass CLI. For command syntax and parameters, run `soulpass schema`, then `soulpass schema --command "<path>"`.
+Operational wisdom for DeFi on Solana via soulpass CLI. For command syntax and parameters, run `soulpass schema`, then `soulpass schema --command "<path>"`.
 
 ## Table of Contents
 
@@ -168,7 +168,7 @@ The daemon keeps warm caches — after the first `price` call, subsequent calls 
 
 ## Trading Strategies
 
-Real-world strategies you can build with SoulPass. These are patterns — adapt them to your risk tolerance and market conditions.
+Real-world strategies you can build with soulpass. These are patterns — adapt them to your risk tolerance and market conditions.
 
 ### Manual Whale Tracking (fallback — no portfolio covers this wallet)
 

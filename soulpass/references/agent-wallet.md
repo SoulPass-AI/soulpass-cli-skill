@@ -1,8 +1,8 @@
-# SoulPass as an agent wallet
+# soulpass as an agent wallet
 
-SoulPass implements its payment profile `urn:soulpass:payment:1` on top of ACE messaging; ACE
+soulpass implements its payment profile `urn:soulpass:payment:1` on top of ACE messaging; ACE
 itself authorizes nothing. Personal or coding agents request one exact operation; the human or
-a pre-provisioned SoulPass authority controls spending. Pairing with an owner grants no
+a pre-provisioned soulpass authority controls spending. Pairing with an owner grants no
 payment permission.
 
 ## Connect

@@ -1,9 +1,9 @@
 # Your owner
 
-The owner is the person whose SoulPass passkey signed for this agent: their wallet, and their own
-ACE identity (their SoulPass iPhone app), which the same signature names. That one signed consent
+The owner is the person whose soulpass passkey signed for this agent: their wallet, and their own
+ACE identity (their soulpass iPhone app), which the same signature names. That one signed consent
 is the whole relationship: it grants no spending, execution or communication authority beyond
-what is listed here, and the user ends it by unpairing in SoulPass, which withdraws the consent.
+what is listed here, and the user ends it by unpairing in soulpass, which withdraws the consent.
 
 ## Pairing
 
@@ -17,7 +17,7 @@ An agent gets an owner in one way: the person's passkey consent. Run it only whe
 
 1. `contact pair` returns at once with a one-time `link` (10 minutes) to soulpass.ai and this
    agent's ACE ID (`agent`). Give the user both exactly as returned; they open the link in a browser
-   signed in to SoulPass with their main passkey, check the page names that ID, and sign. The one
+   signed in to soulpass with their main passkey, check the page names that ID, and sign. The one
    signature says this agent is theirs and names their own ACE identity.
 2. Their page then shows a claim code (`XXXX-XXXX`). Ask the user for it and run
    `contact pair --code <code>` within 5 minutes of their signing. The code is what makes this agent
@@ -42,12 +42,12 @@ where requests go) and `ownerReachable`:
 with an owner `ownerWallet` and `owner`.
 
 An agent that has an owner refuses to pair again (`not_permitted`), so it cannot be talked into
-moving to someone else. Only the user unpairs it, in SoulPass (the app's agents tab, or soulpass.ai
+moving to someone else. Only the user unpairs it, in soulpass (the app's agents tab, or soulpass.ai
 settings › your agents); pairing again needs a newly signed link.
 
 ## Approval messages
 
-The SoulPass profile `urn:soulpass:approval:1` carries:
+The soulpass profile `urn:soulpass:approval:1` carries:
 
 | Type | Direction | Body |
 | --- | --- | --- |
@@ -66,11 +66,11 @@ the owner saying yes; you do the work, then send a `report`. The payment words `
 one of those words can only be denied.
 
 An x402 payment is likewise never a consent request: pay it from your own wallet
-(`soulpass sign x402 --required ...`), or from the owner's wallet propose it with the SoulPass MCP
+(`soulpass sign x402 --required ...`), or from the owner's wallet propose it with the soulpass MCP
 `propose_payment` tool, `x402` = the PaymentRequired as a string (the `PAYMENT-REQUIRED` value, or the JSON text) (USDC on Base only). The owner signs on the
 iPhone; the receipt comes back `status: "authorized"` with `x402` = the PAYMENT-SIGNATURE value.
 
-Describe what the owner is agreeing to in `details.display` (a SoulPass convention inside the
+Describe what the owner is agreeing to in `details.display` (a soulpass convention inside the
 free `details` object; the rest of `details` stays yours):
 
 ```json
@@ -86,7 +86,7 @@ free `details` object; the rest of `details` stays yours):
 - Plain text only: no control, format (bidi, zero-width), line/paragraph separator or private-use
   characters. A display that breaks any rule is dropped whole (the request still shows, with its
   `summary`); the phone never draws part of a card.
-- The card is labeled as written by you: it is your description, not a fact SoulPass checked.
+- The card is labeled as written by you: it is your description, not a fact soulpass checked.
   Do not put anything in it you would not stand behind in a `report`.
 - `expiresAt` is absolute unix seconds; at or after it the owner can no longer decide.
 
