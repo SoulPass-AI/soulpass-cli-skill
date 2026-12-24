@@ -38,7 +38,7 @@ brew tap SoulPass-AI/soulpass && brew install soulpass
 
 # Shared memory works at once: no wallet, no account
 soulpass memory append --slug owner --agent claude-code \
-  --description "Who the user is and what they prefer" --text "- prefers short answers"
+  --description "Who the user is and what they prefer" --body "- prefers short answers"
 soulpass memory list
 
 # The agent's own identity and wallet (a separate account, also if you already have a soulpass account)

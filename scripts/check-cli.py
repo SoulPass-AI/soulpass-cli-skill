@@ -45,16 +45,20 @@ chains, write_chains = set(schema["chains"]), set(schema["writeChains"])
 
 problems = []
 for file in [skill / "SKILL.md", root / "README.md", *sorted((skill / "references").glob("*.md"))]:
-    fenced = False
+    fenced, continued = False, ""
     for n, line in enumerate(file.read_text().splitlines(), 1):
         if line.lstrip().startswith("```"):
             fenced = not fenced
             continue
+        if fenced:
+            line = continued + re.sub(r"(^|\s)#.*", "", line)
+            continued = line[:-1] if line.endswith("\\") else ""
+            if continued: continue
         # The product is written soulpass too, so a sentence or a comment that says it names no command.
         code = re.findall(r"`([^`]+)`", line)
         spans = [c for c in code if c.split()[0] in top]
         if fenced:
-            code.append(re.sub(r"(^|\s)#.*", "", line))
+            code.append(line)
         spans += [m[len("soulpass "):] for c in code for m in re.findall(r"(?<!\[)soulpass [^|\n;]*", c)]  # not `[soulpass markets · …]`, a quoted block's header
         for span in spans:
             words = [w.split("|")[0] for w in span.split()]
