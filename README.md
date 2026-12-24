@@ -22,12 +22,12 @@ soulpass is an ordinary ACE agent: it has no built-in authority over other agent
 - **Spot trading** — buy/sell any Solana token against USDC; routes come from soulpass's execution planner and every leg is checked on-device before signing
 - **Token risk checks** — before buying an unknown token: Jupiter verified flag, liquidity, mint/freeze authority (`price`, `token-info`)
 - **Perpetual futures** — Hyperliquid long/short with leverage, sized in dollars, funded by moving USDC from Solana or Base (`move`)
-- **Copy trading** — copy a portfolio from soulpass.ai; this device re-derives and verifies every rebalance before signing (Solana trades, each portfolio under its own session)
+- **Copy trading** — copy a portfolio from soulpass.ai; this device re-derives and verifies every rebalance before signing; each copy trades only an account of its own, inside the policy the user approved
 - **DeFi yield** — earn interest on idle funds via Jupiter Lend (Solana) or Aave V3 (EVM)
 - **Trading bots** — JSON-RPC daemon for low-latency automated strategies
 
 ### Security
-- **Hardware-rooted keys** — the device root (P-256 ‖ ML-KEM-768, hybrid post-quantum) is generated in the Apple Secure Enclave and cannot be exported; the chain signing keys are derived from it in software each time they sign, so they exist only on this Mac, for this macOS user; no seed phrase, no `.env` key file
+- **Hardware-rooted keys** — the device root (P-256 ‖ ML-KEM-768, hybrid post-quantum) is generated in the Apple Secure Enclave and cannot be exported; the chain signing keys are derived from it in software each time they sign, so they exist only on this Mac; no seed phrase, no `.env` key file
 - **Guardrails outside the prompt** — CLI spend policy (per-transaction caps, a daily budget to outside addresses, recipient allowlist) is checked before the CLI signs; an agent can tighten it but only the human raises it, and it stops an agent acting through the CLI, not a program that signs with the device key directly; payment authority and owner-key ceremonies are human-only
 
 ## Quick start
